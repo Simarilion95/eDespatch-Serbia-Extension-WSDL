@@ -1,0 +1,3766 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions targetNamespace="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsoap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:n1="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:n2="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:n3="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:n4="http://mfin.gov.rs/srbdt/srbdtext" xmlns:n5="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2" xmlns:n6="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2" xmlns:n7="urn:eFaktura:MinFinrs:envelop:schema" xmlns:n8="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2">
+ <wsdl:documentation>
+  <sidl:sidl xmlns:sidl="http://www.sap.com/2007/03/sidl"/>
+ </wsdl:documentation>
+ <wsp:UsingPolicy wsdl:required="true"/>
+ <wsp:Policy wsu:Id="IF_IF_DespatchAdvice">
+  <sapsession:Session xmlns:sapsession="http://www.sap.com/webas/630/soap/features/session/">
+   <sapsession:enableSession>false</sapsession:enableSession>
+  </sapsession:Session>
+ </wsp:Policy>
+ <wsp:Policy wsu:Id="OP_IF_OP_DespatchAdvice">
+  <sapcomhnd:enableCommit xmlns:sapcomhnd="http://www.sap.com/NW05/soap/features/commit/">false</sapcomhnd:enableCommit>
+  <sapblock:enableBlocking xmlns:sapblock="http://www.sap.com/NW05/soap/features/blocking/">true</sapblock:enableBlocking>
+  <saptrhnw05:required xmlns:saptrhnw05="http://www.sap.com/NW05/soap/features/transaction/">no</saptrhnw05:required>
+  <saprmnw05:enableWSRM xmlns:saprmnw05="http://www.sap.com/NW05/soap/features/wsrm/">false</saprmnw05:enableWSRM>
+ </wsp:Policy>
+ <wsdl:types>
+  <xsd:schema targetNamespace="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2" xmlns:xi1="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:xi2="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:xi3="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:xi4="http://mfin.gov.rs/srbdt/srbdtext" xmlns:xi8="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2" xmlns:xi9="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2" xmlns:xi10="urn:eFaktura:MinFinrs:envelop:schema" xmlns:xi11="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2">
+   <xsd:import namespace="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"/>
+   <xsd:import namespace="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"/>
+   <xsd:import namespace="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2"/>
+   <xsd:element name="DespatchAdvice" type="DespatchAdviceType"/>
+   <xsd:complexType name="DespatchAdviceType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi1:UBLExtensions"/>
+     <xsd:element minOccurs="0" ref="xi3:UBLVersionID"/>
+     <xsd:element minOccurs="0" ref="xi3:CustomizationID"/>
+     <xsd:element minOccurs="0" ref="xi3:ProfileID"/>
+     <xsd:element minOccurs="0" ref="xi3:ProfileExecutionID"/>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:CopyIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:UUID"/>
+     <xsd:element ref="xi3:IssueDate"/>
+     <xsd:element minOccurs="0" ref="xi3:IssueTime"/>
+     <xsd:element minOccurs="0" ref="xi3:DocumentStatusCode"/>
+     <xsd:element minOccurs="0" ref="xi3:DespatchAdviceTypeCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Note"/>
+     <xsd:element minOccurs="0" ref="xi3:LineCountNumeric"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi2:OrderReference"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi2:AdditionalDocumentReference"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi2:Signature"/>
+     <xsd:element ref="xi2:DespatchSupplierParty"/>
+     <xsd:element ref="xi2:DeliveryCustomerParty"/>
+     <xsd:element minOccurs="0" ref="xi2:BuyerCustomerParty"/>
+     <xsd:element minOccurs="0" ref="xi2:SellerSupplierParty"/>
+     <xsd:element minOccurs="0" ref="xi2:OriginatorCustomerParty"/>
+     <xsd:element minOccurs="0" ref="xi2:Shipment"/>
+     <xsd:element maxOccurs="unbounded" ref="xi2:DespatchLine"/>
+    </xsd:sequence>
+   </xsd:complexType>
+  </xsd:schema>
+  <xsd:schema targetNamespace="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:xi1="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:xi2="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:xi3="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:xi4="http://mfin.gov.rs/srbdt/srbdtext" xmlns:xi8="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2" xmlns:xi9="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2" xmlns:xi10="urn:eFaktura:MinFinrs:envelop:schema" xmlns:xi11="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2">
+   <xsd:import namespace="http://mfin.gov.rs/srbdt/srbdtext"/>
+   <xsd:element name="ExtensionContent" type="ExtensionContentType"/>
+   <xsd:element name="UBLExtension" type="UBLExtensionType"/>
+   <xsd:element name="UBLExtensions" type="UBLExtensionsType"/>
+   <xsd:complexType name="ExtensionContentType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi4:SrbDtExt"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="UBLExtensionType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="ExtensionContent"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="UBLExtensionsType">
+    <xsd:sequence>
+     <xsd:element maxOccurs="unbounded" ref="UBLExtension"/>
+    </xsd:sequence>
+   </xsd:complexType>
+  </xsd:schema>
+  <xsd:schema targetNamespace="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:xi1="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:xi2="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:xi3="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:xi4="http://mfin.gov.rs/srbdt/srbdtext" xmlns:xi8="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2" xmlns:xi9="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2" xmlns:xi10="urn:eFaktura:MinFinrs:envelop:schema" xmlns:xi11="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2">
+   <xsd:import namespace="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"/>
+   <xsd:element name="AcceptanceTransportEvent" type="TransportEventType"/>
+   <xsd:element name="AccountingContact" type="ContactType"/>
+   <xsd:element name="ActualArrivalTransportEvent" type="TransportEventType"/>
+   <xsd:element name="ActualDepartureTransportEvent" type="TransportEventType"/>
+   <xsd:element name="ActualPackage" type="PackageType"/>
+   <xsd:element name="ActualPickupTransportEvent" type="TransportEventType"/>
+   <xsd:element name="ActualWaypointTransportEvent" type="TransportEventType"/>
+   <xsd:element name="AdditionalDocumentReference" type="DocumentReferenceType"/>
+   <xsd:element name="AdditionalItemIdentification" type="ItemIdentificationType"/>
+   <xsd:element name="AdditionalItemProperty" type="ItemPropertyType"/>
+   <xsd:element name="AdditionalTemperature" type="TemperatureType"/>
+   <xsd:element name="Address" type="AddressType"/>
+   <xsd:element name="AddressLine" type="AddressLineType"/>
+   <xsd:element name="AirTransport" type="AirTransportType"/>
+   <xsd:element name="AllowanceCharge" type="AllowanceChargeType"/>
+   <xsd:element name="ApplicableAddress" type="AddressType"/>
+   <xsd:element name="ApplicableTransportMeans" type="TransportMeansType"/>
+   <xsd:element name="AttachedTransportEquipment" type="TransportEquipmentType"/>
+   <xsd:element name="Attachment" type="AttachmentType"/>
+   <xsd:element name="AvailabilityTransportEvent" type="TransportEventType"/>
+   <xsd:element name="BillOfLadingHolderParty" type="PartyType"/>
+   <xsd:element name="BuyerContact" type="ContactType"/>
+   <xsd:element name="BuyerCustomerParty" type="CustomerPartyType"/>
+   <xsd:element name="BuyersItemIdentification" type="ItemIdentificationType"/>
+   <xsd:element name="CarrierParty" type="PartyType"/>
+   <xsd:element name="ChildConsignment" type="ConsignmentType"/>
+   <xsd:element name="ClassifiedTaxCategory" type="TaxCategoryType"/>
+   <xsd:element name="CollectPaymentTerms" type="PaymentTermsType"/>
+   <xsd:element name="CommodityClassification" type="CommodityClassificationType"/>
+   <xsd:element name="Condition" type="ConditionType"/>
+   <xsd:element name="ConsigneeParty" type="PartyType"/>
+   <xsd:element name="Consignment" type="ConsignmentType"/>
+   <xsd:element name="ConsignorParty" type="PartyType"/>
+   <xsd:element name="ConsolidatedShipment" type="ShipmentType"/>
+   <xsd:element name="Contact" type="ContactType"/>
+   <xsd:element name="ContactParty" type="PartyType"/>
+   <xsd:element name="ContainedGoodsItem" type="GoodsItemType"/>
+   <xsd:element name="ContainedInTransportEquipment" type="TransportEquipmentType"/>
+   <xsd:element name="ContainedPackage" type="PackageType"/>
+   <xsd:element name="ContainingPackage" type="PackageType"/>
+   <xsd:element name="ContainingTransportEquipment" type="TransportEquipmentType"/>
+   <xsd:element name="ContractDocumentReference" type="DocumentReferenceType"/>
+   <xsd:element name="ContractualDelivery" type="DeliveryType"/>
+   <xsd:element name="Country" type="CountryType"/>
+   <xsd:element name="CrewMemberPerson" type="PersonType"/>
+   <xsd:element name="CurrentStatus" type="StatusType"/>
+   <xsd:element name="CustomsAgentParty" type="PartyType"/>
+   <xsd:element name="CustomsDeclaration" type="CustomsDeclarationType"/>
+   <xsd:element name="Delivery" type="DeliveryType"/>
+   <xsd:element name="DeliveryAddress" type="AddressType"/>
+   <xsd:element name="DeliveryContact" type="ContactType"/>
+   <xsd:element name="DeliveryCustomerParty" type="CustomerPartyType"/>
+   <xsd:element name="DeliveryLocation" type="LocationType"/>
+   <xsd:element name="DeliveryParty" type="PartyType"/>
+   <xsd:element name="DeliveryTerms" type="DeliveryTermsType"/>
+   <xsd:element name="DeliveryTransportEvent" type="TransportEventType"/>
+   <xsd:element name="DeliveryUnit" type="DeliveryUnitType"/>
+   <xsd:element name="Despatch" type="DespatchType"/>
+   <xsd:element name="DespatchAddress" type="AddressType"/>
+   <xsd:element name="DespatchContact" type="ContactType"/>
+   <xsd:element name="DespatchLine" type="DespatchLineType"/>
+   <xsd:element name="DespatchLineReference" type="LineReferenceType"/>
+   <xsd:element name="DespatchParty" type="PartyType"/>
+   <xsd:element name="DespatchSupplierParty" type="SupplierPartyType"/>
+   <xsd:element name="DetentionTransportEvent" type="TransportEventType"/>
+   <xsd:element name="DigitalSignatureAttachment" type="AttachmentType"/>
+   <xsd:element name="DisbursementPaymentTerms" type="PaymentTermsType"/>
+   <xsd:element name="DischargeTransportEvent" type="TransportEventType"/>
+   <xsd:element name="DocumentReference" type="DocumentReferenceType"/>
+   <xsd:element name="DriverPerson" type="PersonType"/>
+   <xsd:element name="DropoffTransportEvent" type="TransportEventType"/>
+   <xsd:element name="EmergencyTemperature" type="TemperatureType"/>
+   <xsd:element name="EmissionCalculationMethod" type="EmissionCalculationMethodType"/>
+   <xsd:element name="EnvironmentalEmission" type="EnvironmentalEmissionType"/>
+   <xsd:element name="EstimatedArrivalTransportEvent" type="TransportEventType"/>
+   <xsd:element name="EstimatedDepartureTransportEvent" type="TransportEventType"/>
+   <xsd:element name="EstimatedDurationPeriod" type="PeriodType"/>
+   <xsd:element name="EstimatedTransitPeriod" type="PeriodType"/>
+   <xsd:element name="ExaminationTransportEvent" type="TransportEventType"/>
+   <xsd:element name="ExchangeRate" type="ExchangeRateType"/>
+   <xsd:element name="ExportCountry" type="CountryType"/>
+   <xsd:element name="ExportationTransportEvent" type="TransportEventType"/>
+   <xsd:element name="ExporterParty" type="PartyType"/>
+   <xsd:element name="ExternalReference" type="ExternalReferenceType"/>
+   <xsd:element name="ExtraAllowanceCharge" type="AllowanceChargeType"/>
+   <xsd:element name="FinalDeliveryParty" type="PartyType"/>
+   <xsd:element name="FinalDeliveryTransportationService" type="TransportationServiceType"/>
+   <xsd:element name="FinalDestinationCountry" type="CountryType"/>
+   <xsd:element name="FinancialAccount" type="FinancialAccountType"/>
+   <xsd:element name="FinancialInstitution" type="FinancialInstitutionType"/>
+   <xsd:element name="FinancialInstitutionBranch" type="BranchType"/>
+   <xsd:element name="FirstArrivalPortLocation" type="LocationType"/>
+   <xsd:element name="FlashpointTemperature" type="TemperatureType"/>
+   <xsd:element name="FloorSpaceMeasurementDimension" type="DimensionType"/>
+   <xsd:element name="ForeignExchangeContract" type="ContractType"/>
+   <xsd:element name="FreightAllowanceCharge" type="AllowanceChargeType"/>
+   <xsd:element name="FreightChargeLocation" type="LocationType"/>
+   <xsd:element name="FreightForwarderParty" type="PartyType"/>
+   <xsd:element name="GoodsItem" type="GoodsItemType"/>
+   <xsd:element name="GoodsItemContainer" type="GoodsItemContainerType"/>
+   <xsd:element name="HandlingTransportEvent" type="TransportEventType"/>
+   <xsd:element name="HandlingUnitDespatchLine" type="DespatchLineType"/>
+   <xsd:element name="HaulageTradingTerms" type="TradingTermsType"/>
+   <xsd:element name="HazardousGoodsTransit" type="HazardousGoodsTransitType"/>
+   <xsd:element name="HazardousItem" type="HazardousItemType"/>
+   <xsd:element name="HazardousItemNotificationParty" type="PartyType"/>
+   <xsd:element name="IdentityDocumentReference" type="DocumentReferenceType"/>
+   <xsd:element name="ImporterParty" type="PartyType"/>
+   <xsd:element name="InsuranceParty" type="PartyType"/>
+   <xsd:element name="InvoiceLine" type="InvoiceLineType"/>
+   <xsd:element name="InvoicePeriod" type="PeriodType"/>
+   <xsd:element name="IssuerParty" type="PartyType"/>
+   <xsd:element name="Item" type="ItemType"/>
+   <xsd:element name="ItemInstance" type="ItemInstanceType"/>
+   <xsd:element name="LastExitPortLocation" type="LocationType"/>
+   <xsd:element name="LoadingLocation" type="LocationType"/>
+   <xsd:element name="LoadingPortLocation" type="LocationType"/>
+   <xsd:element name="LoadingProofParty" type="PartyType"/>
+   <xsd:element name="LoadingTransportEvent" type="TransportEventType"/>
+   <xsd:element name="Location" type="LocationType"/>
+   <xsd:element name="LogisticsOperatorParty" type="PartyType"/>
+   <xsd:element name="LotIdentification" type="LotIdentificationType"/>
+   <xsd:element name="MainCarriageShipmentStage" type="ShipmentStageType"/>
+   <xsd:element name="ManufacturersItemIdentification" type="ItemIdentificationType"/>
+   <xsd:element name="MaritimeTransport" type="MaritimeTransportType"/>
+   <xsd:element name="MasterPerson" type="PersonType"/>
+   <xsd:element name="MaximumTemperature" type="TemperatureType"/>
+   <xsd:element name="MeasurementDimension" type="DimensionType"/>
+   <xsd:element name="MeasurementFromLocation" type="LocationType"/>
+   <xsd:element name="MeasurementToLocation" type="LocationType"/>
+   <xsd:element name="MinimumTemperature" type="TemperatureType"/>
+   <xsd:element name="MortgageHolderParty" type="PartyType"/>
+   <xsd:element name="NominationPeriod" type="PeriodType"/>
+   <xsd:element name="NotifyParty" type="PartyType"/>
+   <xsd:element name="OnCarriageShipmentStage" type="ShipmentStageType"/>
+   <xsd:element name="OperatingParty" type="PartyType"/>
+   <xsd:element name="OptionalTakeoverTransportEvent" type="TransportEventType"/>
+   <xsd:element name="OrderLineReference" type="OrderLineReferenceType"/>
+   <xsd:element name="OrderReference" type="OrderReferenceType"/>
+   <xsd:element name="OriginAddress" type="AddressType"/>
+   <xsd:element name="OriginCountry" type="CountryType"/>
+   <xsd:element name="OriginalDepartureCountry" type="CountryType"/>
+   <xsd:element name="OriginalDespatchParty" type="PartyType"/>
+   <xsd:element name="OriginalDespatchTransportationService" type="TransportationServiceType"/>
+   <xsd:element name="OriginalDocumentReference" type="DocumentReferenceType"/>
+   <xsd:element name="OriginatorCustomerParty" type="CustomerPartyType"/>
+   <xsd:element name="OriginatorDocumentReference" type="DocumentReferenceType"/>
+   <xsd:element name="OwnerParty" type="PartyType"/>
+   <xsd:element name="Package" type="PackageType"/>
+   <xsd:element name="PackagedTransportHandlingUnit" type="TransportHandlingUnitType"/>
+   <xsd:element name="PalletSpaceMeasurementDimension" type="DimensionType"/>
+   <xsd:element name="Party" type="PartyType"/>
+   <xsd:element name="PartyIdentification" type="PartyIdentificationType"/>
+   <xsd:element name="PartyLegalEntity" type="PartyLegalEntityType"/>
+   <xsd:element name="PartyName" type="PartyNameType"/>
+   <xsd:element name="PartyTaxScheme" type="PartyTaxSchemeType"/>
+   <xsd:element name="PassengerPerson" type="PersonType"/>
+   <xsd:element name="PaymentTerms" type="PaymentTermsType"/>
+   <xsd:element name="PerformingCarrierParty" type="PartyType"/>
+   <xsd:element name="Period" type="PeriodType"/>
+   <xsd:element name="Person" type="PersonType"/>
+   <xsd:element name="PhysicalLocation" type="LocationType"/>
+   <xsd:element name="Pickup" type="PickupType"/>
+   <xsd:element name="PickupLocation" type="LocationType"/>
+   <xsd:element name="PickupParty" type="PartyType"/>
+   <xsd:element name="PickupTransportEvent" type="TransportEventType"/>
+   <xsd:element name="PlannedArrivalTransportEvent" type="TransportEventType"/>
+   <xsd:element name="PlannedDeliveryTransportEvent" type="TransportEventType"/>
+   <xsd:element name="PlannedDepartureTransportEvent" type="TransportEventType"/>
+   <xsd:element name="PlannedPickupTransportEvent" type="TransportEventType"/>
+   <xsd:element name="PlannedWaypointTransportEvent" type="TransportEventType"/>
+   <xsd:element name="PositioningTransportEvent" type="TransportEventType"/>
+   <xsd:element name="PostalAddress" type="AddressType"/>
+   <xsd:element name="PreCarriageShipmentStage" type="ShipmentStageType"/>
+   <xsd:element name="PrepaidPaymentTerms" type="PaymentTermsType"/>
+   <xsd:element name="PreviousPriceList" type="PriceListType"/>
+   <xsd:element name="Price" type="PriceType"/>
+   <xsd:element name="PriceList" type="PriceListType"/>
+   <xsd:element name="ProviderParty" type="PartyType"/>
+   <xsd:element name="QuarantineTransportEvent" type="TransportEventType"/>
+   <xsd:element name="RailTransport" type="RailTransportType"/>
+   <xsd:element name="ReceiptLineReference" type="LineReferenceType"/>
+   <xsd:element name="ReceiptTransportEvent" type="TransportEventType"/>
+   <xsd:element name="ReceivedHandlingUnitReceiptLine" type="ReceiptLineType"/>
+   <xsd:element name="ReferencedShipment" type="ShipmentType"/>
+   <xsd:element name="RegistrationAddress" type="AddressType"/>
+   <xsd:element name="RegistryCertificateDocumentReference" type="DocumentReferenceType"/>
+   <xsd:element name="RegistryPortLocation" type="LocationType"/>
+   <xsd:element name="ReportedShipment" type="ShipmentType"/>
+   <xsd:element name="ReportingPerson" type="PersonType"/>
+   <xsd:element name="RequestedArrivalTransportEvent" type="TransportEventType"/>
+   <xsd:element name="RequestedDeliveryTransportEvent" type="TransportEventType"/>
+   <xsd:element name="RequestedDepartureTransportEvent" type="TransportEventType"/>
+   <xsd:element name="RequestedPickupTransportEvent" type="TransportEventType"/>
+   <xsd:element name="RequestedWaypointTransportEvent" type="TransportEventType"/>
+   <xsd:element name="ResidenceAddress" type="AddressType"/>
+   <xsd:element name="ResponsibleTransportServiceProviderParty" type="PartyType"/>
+   <xsd:element name="ReturnAddress" type="AddressType"/>
+   <xsd:element name="RoadTransport" type="RoadTransportType"/>
+   <xsd:element name="ScheduledServiceFrequency" type="ServiceFrequencyType"/>
+   <xsd:element name="SecondaryHazard" type="SecondaryHazardType"/>
+   <xsd:element name="SecurityOfficerPerson" type="PersonType"/>
+   <xsd:element name="SellerContact" type="ContactType"/>
+   <xsd:element name="SellerSupplierParty" type="SupplierPartyType"/>
+   <xsd:element name="SellersItemIdentification" type="ItemIdentificationType"/>
+   <xsd:element name="ServiceAllowanceCharge" type="AllowanceChargeType"/>
+   <xsd:element name="ServiceProviderParty" type="ServiceProviderPartyType"/>
+   <xsd:element name="Shipment" type="ShipmentType"/>
+   <xsd:element name="ShipmentDocumentReference" type="DocumentReferenceType"/>
+   <xsd:element name="ShipmentStage" type="ShipmentStageType"/>
+   <xsd:element name="ShipsSurgeonPerson" type="PersonType"/>
+   <xsd:element name="SignatoryParty" type="PartyType"/>
+   <xsd:element name="Signature" type="SignatureType"/>
+   <xsd:element name="StandardItemIdentification" type="ItemIdentificationType"/>
+   <xsd:element name="Status" type="StatusType"/>
+   <xsd:element name="StorageLocation" type="LocationType"/>
+   <xsd:element name="StorageTransportEvent" type="TransportEventType"/>
+   <xsd:element name="Stowage" type="StowageType"/>
+   <xsd:element name="SubstituteCarrierParty" type="PartyType"/>
+   <xsd:element name="SupplierParty" type="SupplierPartyType"/>
+   <xsd:element name="SupportedCommodityClassification" type="CommodityClassificationType"/>
+   <xsd:element name="SupportedTransportEquipment" type="TransportEquipmentType"/>
+   <xsd:element name="TakeoverTransportEvent" type="TransportEventType"/>
+   <xsd:element name="TaxCategory" type="TaxCategoryType"/>
+   <xsd:element name="TaxScheme" type="TaxSchemeType"/>
+   <xsd:element name="TaxSubtotal" type="TaxSubtotalType"/>
+   <xsd:element name="TaxTotal" type="TaxTotalType"/>
+   <xsd:element name="Temperature" type="TemperatureType"/>
+   <xsd:element name="TerminalOperatorParty" type="PartyType"/>
+   <xsd:element name="TotalCapacityDimension" type="DimensionType"/>
+   <xsd:element name="TransitCountry" type="CountryType"/>
+   <xsd:element name="TransitPeriod" type="PeriodType"/>
+   <xsd:element name="TransportAdvisorParty" type="PartyType"/>
+   <xsd:element name="TransportContract" type="ContractType"/>
+   <xsd:element name="TransportEquipment" type="TransportEquipmentType"/>
+   <xsd:element name="TransportEquipmentSeal" type="TransportEquipmentSealType"/>
+   <xsd:element name="TransportEvent" type="TransportEventType"/>
+   <xsd:element name="TransportHandlingUnit" type="TransportHandlingUnitType"/>
+   <xsd:element name="TransportMeans" type="TransportMeansType"/>
+   <xsd:element name="TransshipPortLocation" type="LocationType"/>
+   <xsd:element name="UnloadingLocation" type="LocationType"/>
+   <xsd:element name="UnloadingPortLocation" type="LocationType"/>
+   <xsd:element name="UnsupportedCommodityClassification" type="CommodityClassificationType"/>
+   <xsd:element name="UnsupportedTransportEquipment" type="TransportEquipmentType"/>
+   <xsd:element name="ValidityPeriod" type="PeriodType"/>
+   <xsd:element name="WarehousingTransportEvent" type="TransportEventType"/>
+   <xsd:complexType name="AddressLineType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:Line"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="AddressType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:AddressFormatCode"/>
+     <xsd:element minOccurs="0" ref="xi3:StreetName"/>
+     <xsd:element minOccurs="0" ref="xi3:BuildingNumber"/>
+     <xsd:element minOccurs="0" ref="xi3:CityName"/>
+     <xsd:element minOccurs="0" ref="xi3:PostalZone"/>
+     <xsd:element minOccurs="0" ref="xi3:CountrySubentity"/>
+     <xsd:element minOccurs="0" ref="xi3:CountrySubentityCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="AddressLine"/>
+     <xsd:element minOccurs="0" ref="Country"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="AirTransportType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:AircraftID"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="AllowanceChargeType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element ref="xi3:ChargeIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:AllowanceChargeReasonCode"/>
+     <xsd:element minOccurs="0" ref="xi3:AllowanceChargeReason"/>
+     <xsd:element minOccurs="0" ref="xi3:MultiplierFactorNumeric"/>
+     <xsd:element minOccurs="0" ref="xi3:SequenceNumeric"/>
+     <xsd:element ref="xi3:Amount"/>
+     <xsd:element minOccurs="0" ref="xi3:BaseAmount"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TaxCategory"/>
+     <xsd:element minOccurs="0" ref="TaxTotal"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="AttachmentType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:EmbeddedDocumentBinaryObject"/>
+     <xsd:element minOccurs="0" ref="ExternalReference"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="BranchType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:Name"/>
+     <xsd:element minOccurs="0" ref="FinancialInstitution"/>
+     <xsd:element minOccurs="0" ref="Address"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="CommodityClassificationType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:NatureCode"/>
+     <xsd:element minOccurs="0" ref="xi3:CargoTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:CommodityCode"/>
+     <xsd:element minOccurs="0" ref="xi3:ItemClassificationCode"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ConditionType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:AttributeID"/>
+     <xsd:element minOccurs="0" ref="xi3:Measure"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Description"/>
+     <xsd:element minOccurs="0" ref="xi3:MinimumMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:MaximumMeasure"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ConsignmentType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:CarrierAssignedID"/>
+     <xsd:element minOccurs="0" ref="xi3:ConsigneeAssignedID"/>
+     <xsd:element minOccurs="0" ref="xi3:ConsignorAssignedID"/>
+     <xsd:element minOccurs="0" ref="xi3:FreightForwarderAssignedID"/>
+     <xsd:element minOccurs="0" ref="xi3:BrokerAssignedID"/>
+     <xsd:element minOccurs="0" ref="xi3:ContractedCarrierAssignedID"/>
+     <xsd:element minOccurs="0" ref="xi3:PerformingCarrierAssignedID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:SummaryDescription"/>
+     <xsd:element minOccurs="0" ref="xi3:TotalInvoiceAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:DeclaredCustomsValueAmount"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:TariffDescription"/>
+     <xsd:element minOccurs="0" ref="xi3:TariffCode"/>
+     <xsd:element minOccurs="0" ref="xi3:InsurancePremiumAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:GrossWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:NetWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:NetNetWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:ChargeableWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:GrossVolumeMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:NetVolumeMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:LoadingLengthMeasure"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Remarks"/>
+     <xsd:element minOccurs="0" ref="xi3:HazardousRiskIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:AnimalFoodIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:HumanFoodIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:LivestockIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:BulkCargoIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:ContainerizedIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:GeneralCargoIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:SpecialSecurityIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:ThirdPartyPayerIndicator"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:CarrierServiceInstructions"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:CustomsClearanceServiceInstructions"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:ForwarderServiceInstructions"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:SpecialServiceInstructions"/>
+     <xsd:element minOccurs="0" ref="xi3:SequenceID"/>
+     <xsd:element minOccurs="0" ref="xi3:ShippingPriorityLevelCode"/>
+     <xsd:element minOccurs="0" ref="xi3:HandlingCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:HandlingInstructions"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Information"/>
+     <xsd:element minOccurs="0" ref="xi3:TotalGoodsItemQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:TotalTransportHandlingUnitQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:InsuranceValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:DeclaredForCarriageValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:DeclaredStatisticsValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:FreeOnBoardValueAmount"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:SpecialInstructions"/>
+     <xsd:element minOccurs="0" ref="xi3:SplitConsignmentIndicator"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:DeliveryInstructions"/>
+     <xsd:element minOccurs="0" ref="xi3:ConsignmentQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:ConsolidatableIndicator"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:HaulageInstructions"/>
+     <xsd:element minOccurs="0" ref="xi3:LoadingSequenceID"/>
+     <xsd:element minOccurs="0" ref="xi3:ChildConsignmentQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:TotalPackagesQuantity"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ConsolidatedShipment"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="CustomsDeclaration"/>
+     <xsd:element minOccurs="0" ref="RequestedPickupTransportEvent"/>
+     <xsd:element minOccurs="0" ref="RequestedDeliveryTransportEvent"/>
+     <xsd:element minOccurs="0" ref="PlannedPickupTransportEvent"/>
+     <xsd:element minOccurs="0" ref="PlannedDeliveryTransportEvent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Status"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ChildConsignment"/>
+     <xsd:element minOccurs="0" ref="ConsigneeParty"/>
+     <xsd:element minOccurs="0" ref="ExporterParty"/>
+     <xsd:element minOccurs="0" ref="ConsignorParty"/>
+     <xsd:element minOccurs="0" ref="ImporterParty"/>
+     <xsd:element minOccurs="0" ref="CarrierParty"/>
+     <xsd:element minOccurs="0" ref="FreightForwarderParty"/>
+     <xsd:element minOccurs="0" ref="NotifyParty"/>
+     <xsd:element minOccurs="0" ref="OriginalDespatchParty"/>
+     <xsd:element minOccurs="0" ref="FinalDeliveryParty"/>
+     <xsd:element minOccurs="0" ref="PerformingCarrierParty"/>
+     <xsd:element minOccurs="0" ref="SubstituteCarrierParty"/>
+     <xsd:element minOccurs="0" ref="LogisticsOperatorParty"/>
+     <xsd:element minOccurs="0" ref="TransportAdvisorParty"/>
+     <xsd:element minOccurs="0" ref="HazardousItemNotificationParty"/>
+     <xsd:element minOccurs="0" ref="InsuranceParty"/>
+     <xsd:element minOccurs="0" ref="MortgageHolderParty"/>
+     <xsd:element minOccurs="0" ref="BillOfLadingHolderParty"/>
+     <xsd:element minOccurs="0" ref="OriginalDepartureCountry"/>
+     <xsd:element minOccurs="0" ref="FinalDestinationCountry"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransitCountry"/>
+     <xsd:element minOccurs="0" ref="TransportContract"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransportEvent"/>
+     <xsd:element minOccurs="0" ref="OriginalDespatchTransportationService"/>
+     <xsd:element minOccurs="0" ref="FinalDeliveryTransportationService"/>
+     <xsd:element minOccurs="0" ref="DeliveryTerms"/>
+     <xsd:element minOccurs="0" ref="PaymentTerms"/>
+     <xsd:element minOccurs="0" ref="CollectPaymentTerms"/>
+     <xsd:element minOccurs="0" ref="DisbursementPaymentTerms"/>
+     <xsd:element minOccurs="0" ref="PrepaidPaymentTerms"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="FreightAllowanceCharge"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ExtraAllowanceCharge"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="MainCarriageShipmentStage"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="PreCarriageShipmentStage"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="OnCarriageShipmentStage"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransportHandlingUnit"/>
+     <xsd:element minOccurs="0" ref="FirstArrivalPortLocation"/>
+     <xsd:element minOccurs="0" ref="LastExitPortLocation"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ContactType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:Name"/>
+     <xsd:element minOccurs="0" ref="xi3:Telephone"/>
+     <xsd:element minOccurs="0" ref="xi3:Telefax"/>
+     <xsd:element minOccurs="0" ref="xi3:ElectronicMail"/>
+     <xsd:element minOccurs="0" ref="xi3:Note"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ContractType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:IssueDate"/>
+     <xsd:element minOccurs="0" ref="xi3:IssueTime"/>
+     <xsd:element minOccurs="0" ref="xi3:NominationDate"/>
+     <xsd:element minOccurs="0" ref="xi3:NominationTime"/>
+     <xsd:element minOccurs="0" ref="xi3:ContractTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:ContractType"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Note"/>
+     <xsd:element minOccurs="0" ref="xi3:VersionID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Description"/>
+     <xsd:element minOccurs="0" ref="ValidityPeriod"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ContractDocumentReference"/>
+     <xsd:element minOccurs="0" ref="NominationPeriod"/>
+     <xsd:element minOccurs="0" ref="ContractualDelivery"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="CountryType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:IdentificationCode"/>
+     <xsd:element minOccurs="0" ref="xi3:Name"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="CustomerPartyType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:CustomerAssignedAccountID"/>
+     <xsd:element minOccurs="0" ref="xi3:SupplierAssignedAccountID"/>
+     <xsd:element ref="Party"/>
+     <xsd:element minOccurs="0" ref="DeliveryContact"/>
+     <xsd:element minOccurs="0" ref="AccountingContact"/>
+     <xsd:element minOccurs="0" ref="BuyerContact"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="CustomsDeclarationType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="IssuerParty"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="DeliveryTermsType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:SpecialTerms"/>
+     <xsd:element minOccurs="0" ref="DeliveryLocation"/>
+     <xsd:element minOccurs="0" ref="AllowanceCharge"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="DeliveryType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:Quantity"/>
+     <xsd:element minOccurs="0" ref="xi3:MinimumQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:MaximumQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:ActualDeliveryDate"/>
+     <xsd:element minOccurs="0" ref="xi3:ActualDeliveryTime"/>
+     <xsd:element minOccurs="0" ref="xi3:TrackingID"/>
+     <xsd:element minOccurs="0" ref="DeliveryAddress"/>
+     <xsd:element minOccurs="0" ref="DeliveryLocation"/>
+     <xsd:element minOccurs="0" ref="CarrierParty"/>
+     <xsd:element minOccurs="0" ref="DeliveryParty"/>
+     <xsd:element minOccurs="0" ref="Despatch"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="DeliveryUnitType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:BatchQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:ConsumerUnitQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:HazardousRiskIndicator"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="DespatchLineType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:UUID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Note"/>
+     <xsd:element minOccurs="0" ref="xi3:LineStatusCode"/>
+     <xsd:element minOccurs="0" ref="xi3:DeliveredQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:BackorderQuantity"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:BackorderReason"/>
+     <xsd:element minOccurs="0" ref="xi3:OutstandingQuantity"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:OutstandingReason"/>
+     <xsd:element minOccurs="0" ref="xi3:OversupplyQuantity"/>
+     <xsd:element maxOccurs="unbounded" ref="OrderLineReference"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="DocumentReference"/>
+     <xsd:element ref="Item"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Shipment"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="DespatchType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:ActualDespatchDate"/>
+     <xsd:element minOccurs="0" ref="xi3:ActualDespatchTime"/>
+     <xsd:element minOccurs="0" ref="DespatchAddress"/>
+     <xsd:element minOccurs="0" ref="DespatchParty"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="DimensionType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:AttributeID"/>
+     <xsd:element minOccurs="0" ref="xi3:Measure"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Description"/>
+     <xsd:element minOccurs="0" ref="xi3:MinimumMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:MaximumMeasure"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="DocumentReferenceType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:IssueDate"/>
+     <xsd:element minOccurs="0" ref="xi3:IssueTime"/>
+     <xsd:element minOccurs="0" ref="xi3:DocumentType"/>
+     <xsd:element minOccurs="0" ref="xi3:DocumentDescription"/>
+     <xsd:element minOccurs="0" ref="Attachment"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="EmissionCalculationMethodType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:CalculationMethodCode"/>
+     <xsd:element minOccurs="0" ref="xi3:FullnessIndicationCode"/>
+     <xsd:element minOccurs="0" ref="MeasurementFromLocation"/>
+     <xsd:element minOccurs="0" ref="MeasurementToLocation"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="EnvironmentalEmissionType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:EnvironmentalEmissionTypeCode"/>
+     <xsd:element ref="xi3:ValueMeasure"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Description"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="EmissionCalculationMethod"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ExchangeRateType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:SourceCurrencyCode"/>
+     <xsd:element minOccurs="0" ref="xi3:SourceCurrencyBaseRate"/>
+     <xsd:element ref="xi3:TargetCurrencyCode"/>
+     <xsd:element minOccurs="0" ref="xi3:TargetCurrencyBaseRate"/>
+     <xsd:element minOccurs="0" ref="xi3:ExchangeMarketID"/>
+     <xsd:element minOccurs="0" ref="xi3:CalculationRate"/>
+     <xsd:element minOccurs="0" ref="xi3:MathematicOperatorCode"/>
+     <xsd:element minOccurs="0" ref="xi3:Date"/>
+     <xsd:element minOccurs="0" ref="ForeignExchangeContract"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ExternalReferenceType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:URI"/>
+     <xsd:element minOccurs="0" ref="xi3:DocumentHash"/>
+     <xsd:element minOccurs="0" ref="xi3:HashAlgorithmMethod"/>
+     <xsd:element minOccurs="0" ref="xi3:ExpiryDate"/>
+     <xsd:element minOccurs="0" ref="xi3:ExpiryTime"/>
+     <xsd:element minOccurs="0" ref="xi3:MimeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:FormatCode"/>
+     <xsd:element minOccurs="0" ref="xi3:EncodingCode"/>
+     <xsd:element minOccurs="0" ref="xi3:CharacterSetCode"/>
+     <xsd:element minOccurs="0" ref="xi3:FileName"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="FinancialAccountType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:Name"/>
+     <xsd:element minOccurs="0" ref="xi3:AliasName"/>
+     <xsd:element minOccurs="0" ref="xi3:AccountTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:AccountFormatCode"/>
+     <xsd:element minOccurs="0" ref="xi3:CurrencyCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:PaymentNote"/>
+     <xsd:element minOccurs="0" ref="FinancialInstitutionBranch"/>
+     <xsd:element minOccurs="0" ref="Country"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="FinancialInstitutionType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:Name"/>
+     <xsd:element minOccurs="0" ref="Address"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="GoodsItemContainerType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:Quantity"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransportEquipment"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="GoodsItemType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:SequenceNumberID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Description"/>
+     <xsd:element minOccurs="0" ref="xi3:HazardousRiskIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:DeclaredCustomsValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:DeclaredForCarriageValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:DeclaredStatisticsValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:FreeOnBoardValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:InsuranceValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:ValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:GrossWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:NetWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:NetNetWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:ChargeableWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:GrossVolumeMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:NetVolumeMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:Quantity"/>
+     <xsd:element minOccurs="0" ref="xi3:PreferenceCriterionCode"/>
+     <xsd:element minOccurs="0" ref="xi3:RequiredCustomsID"/>
+     <xsd:element minOccurs="0" ref="xi3:CustomsStatusCode"/>
+     <xsd:element minOccurs="0" ref="xi3:CustomsTariffQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:CustomsImportClassifiedIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:ChargeableQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:ReturnableQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:TraceID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Item"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="GoodsItemContainer"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="FreightAllowanceCharge"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="InvoiceLine"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Temperature"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ContainedGoodsItem"/>
+     <xsd:element minOccurs="0" ref="OriginAddress"/>
+     <xsd:element minOccurs="0" ref="Delivery"/>
+     <xsd:element minOccurs="0" ref="Pickup"/>
+     <xsd:element minOccurs="0" ref="Despatch"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="MeasurementDimension"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ContainingPackage"/>
+     <xsd:element minOccurs="0" ref="ShipmentDocumentReference"/>
+     <xsd:element minOccurs="0" ref="MinimumTemperature"/>
+     <xsd:element minOccurs="0" ref="MaximumTemperature"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="HazardousGoodsTransitType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:TransportEmergencyCardCode"/>
+     <xsd:element minOccurs="0" ref="xi3:PackingCriteriaCode"/>
+     <xsd:element minOccurs="0" ref="xi3:HazardousRegulationCode"/>
+     <xsd:element minOccurs="0" ref="xi3:InhalationToxicityZoneCode"/>
+     <xsd:element minOccurs="0" ref="xi3:TransportAuthorizationCode"/>
+     <xsd:element minOccurs="0" ref="MaximumTemperature"/>
+     <xsd:element minOccurs="0" ref="MinimumTemperature"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="HazardousItemType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:PlacardNotation"/>
+     <xsd:element minOccurs="0" ref="xi3:PlacardEndorsement"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:AdditionalInformation"/>
+     <xsd:element minOccurs="0" ref="xi3:UNDGCode"/>
+     <xsd:element minOccurs="0" ref="xi3:EmergencyProceduresCode"/>
+     <xsd:element minOccurs="0" ref="xi3:MedicalFirstAidGuideCode"/>
+     <xsd:element minOccurs="0" ref="xi3:TechnicalName"/>
+     <xsd:element minOccurs="0" ref="xi3:CategoryName"/>
+     <xsd:element minOccurs="0" ref="xi3:HazardousCategoryCode"/>
+     <xsd:element minOccurs="0" ref="xi3:UpperOrangeHazardPlacardID"/>
+     <xsd:element minOccurs="0" ref="xi3:LowerOrangeHazardPlacardID"/>
+     <xsd:element minOccurs="0" ref="xi3:MarkingID"/>
+     <xsd:element minOccurs="0" ref="xi3:HazardClassID"/>
+     <xsd:element minOccurs="0" ref="xi3:NetWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:NetVolumeMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:Quantity"/>
+     <xsd:element minOccurs="0" ref="ContactParty"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="SecondaryHazard"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="HazardousGoodsTransit"/>
+     <xsd:element minOccurs="0" ref="EmergencyTemperature"/>
+     <xsd:element minOccurs="0" ref="FlashpointTemperature"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="AdditionalTemperature"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="InvoiceLineType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:Note"/>
+     <xsd:element ref="xi3:InvoicedQuantity"/>
+     <xsd:element ref="xi3:LineExtensionAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:AccountingCost"/>
+     <xsd:element minOccurs="0" ref="InvoicePeriod"/>
+     <xsd:element minOccurs="0" ref="OrderLineReference"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="DespatchLineReference"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ReceiptLineReference"/>
+     <xsd:element minOccurs="0" ref="DocumentReference"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Delivery"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="AllowanceCharge"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TaxTotal"/>
+     <xsd:element ref="Item"/>
+     <xsd:element ref="Price"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ItemIdentificationType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:BarcodeSymbologyID"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ItemInstanceType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ProductTraceID"/>
+     <xsd:element minOccurs="0" ref="xi3:ManufactureDate"/>
+     <xsd:element minOccurs="0" ref="xi3:ManufactureTime"/>
+     <xsd:element minOccurs="0" ref="xi3:BestBeforeDate"/>
+     <xsd:element minOccurs="0" ref="xi3:SerialID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="AdditionalItemProperty"/>
+     <xsd:element minOccurs="0" ref="LotIdentification"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ItemPropertyType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:Name"/>
+     <xsd:element minOccurs="0" ref="xi3:Value"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ItemType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:Description"/>
+     <xsd:element minOccurs="0" ref="xi3:PackQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:PackSizeNumeric"/>
+     <xsd:element ref="xi3:Name"/>
+     <xsd:element minOccurs="0" ref="BuyersItemIdentification"/>
+     <xsd:element minOccurs="0" ref="SellersItemIdentification"/>
+     <xsd:element minOccurs="0" ref="StandardItemIdentification"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ManufacturersItemIdentification"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="AdditionalItemIdentification"/>
+     <xsd:element minOccurs="0" ref="OriginCountry"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="HazardousItem"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="CommodityClassification"/>
+     <xsd:element ref="ClassifiedTaxCategory"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="AdditionalItemProperty"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ItemInstance"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="LineReferenceType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:LineID"/>
+     <xsd:element minOccurs="0" ref="xi3:UUID"/>
+     <xsd:element minOccurs="0" ref="xi3:LineStatusCode"/>
+     <xsd:element minOccurs="0" ref="DocumentReference"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="LocationType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="Address"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="LotIdentificationType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:LotNumberID"/>
+     <xsd:element minOccurs="0" ref="xi3:ExpiryDate"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="AdditionalItemProperty"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="MaritimeTransportType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:VesselID"/>
+     <xsd:element minOccurs="0" ref="xi3:VesselName"/>
+     <xsd:element minOccurs="0" ref="xi3:RadioCallSignID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:ShipsRequirements"/>
+     <xsd:element minOccurs="0" ref="xi3:GrossTonnageMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:NetTonnageMeasure"/>
+     <xsd:element minOccurs="0" ref="RegistryCertificateDocumentReference"/>
+     <xsd:element minOccurs="0" ref="RegistryPortLocation"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="OrderLineReferenceType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:LineID"/>
+     <xsd:element minOccurs="0" ref="xi3:SalesOrderLineID"/>
+     <xsd:element minOccurs="0" ref="xi3:UUID"/>
+     <xsd:element minOccurs="0" ref="xi3:LineStatusCode"/>
+     <xsd:element minOccurs="0" ref="OrderReference"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="OrderReferenceType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:SalesOrderID"/>
+     <xsd:element minOccurs="0" ref="xi3:CopyIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:UUID"/>
+     <xsd:element minOccurs="0" ref="xi3:IssueDate"/>
+     <xsd:element minOccurs="0" ref="xi3:IssueTime"/>
+     <xsd:element minOccurs="0" ref="xi3:CustomerReference"/>
+     <xsd:element minOccurs="0" ref="xi3:OrderTypeCode"/>
+     <xsd:element minOccurs="0" ref="DocumentReference"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PackageType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:Quantity"/>
+     <xsd:element minOccurs="0" ref="xi3:ReturnableMaterialIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:PackageLevelCode"/>
+     <xsd:element minOccurs="0" ref="xi3:PackagingTypeCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:PackingMaterial"/>
+     <xsd:element minOccurs="0" ref="xi3:TraceID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ContainedPackage"/>
+     <xsd:element minOccurs="0" ref="ContainingTransportEquipment"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="GoodsItem"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="MeasurementDimension"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="DeliveryUnit"/>
+     <xsd:element minOccurs="0" ref="Delivery"/>
+     <xsd:element minOccurs="0" ref="Pickup"/>
+     <xsd:element minOccurs="0" ref="Despatch"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PartyIdentificationType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PartyLegalEntityType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:RegistrationName"/>
+     <xsd:element ref="xi3:CompanyID"/>
+     <xsd:element minOccurs="0" ref="xi3:CompanyLegalForm"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PartyNameType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:Name"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PartyTaxSchemeType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:RegistrationName"/>
+     <xsd:element minOccurs="0" ref="xi3:CompanyID"/>
+     <xsd:element minOccurs="0" ref="xi3:TaxLevelCode"/>
+     <xsd:element minOccurs="0" ref="xi3:ExemptionReasonCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:ExemptionReason"/>
+     <xsd:element minOccurs="0" ref="RegistrationAddress"/>
+     <xsd:element ref="TaxScheme"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PartyType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:WebsiteURI"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:LogoReferenceID"/>
+     <xsd:element ref="xi3:EndpointID"/>
+     <xsd:element maxOccurs="unbounded" ref="PartyIdentification"/>
+     <xsd:element ref="PartyName"/>
+     <xsd:element ref="PostalAddress"/>
+     <xsd:element maxOccurs="2" ref="PartyTaxScheme"/>
+     <xsd:element minOccurs="0" ref="PhysicalLocation"/>
+     <xsd:element ref="PartyLegalEntity"/>
+     <xsd:element minOccurs="0" ref="Contact"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Person"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ServiceProviderParty"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PaymentTermsType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:PaymentMeansID"/>
+     <xsd:element minOccurs="0" ref="xi3:PrepaidPaymentReferenceID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Note"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ExchangeRate"/>
+     <xsd:element minOccurs="0" ref="xi3:SettlementDiscountPercent"/>
+     <xsd:element minOccurs="0" ref="xi3:PenaltySurchargePercent"/>
+     <xsd:element minOccurs="0" ref="xi3:Amount"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PeriodType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:StartDate"/>
+     <xsd:element minOccurs="0" ref="xi3:EndDate"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PersonType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:FirstName"/>
+     <xsd:element minOccurs="0" ref="xi3:FamilyName"/>
+     <xsd:element minOccurs="0" ref="xi3:Title"/>
+     <xsd:element minOccurs="0" ref="xi3:MiddleName"/>
+     <xsd:element minOccurs="0" ref="xi3:OtherName"/>
+     <xsd:element minOccurs="0" ref="xi3:NameSuffix"/>
+     <xsd:element minOccurs="0" ref="xi3:JobTitle"/>
+     <xsd:element minOccurs="0" ref="xi3:NationalityID"/>
+     <xsd:element minOccurs="0" ref="xi3:GenderCode"/>
+     <xsd:element minOccurs="0" ref="xi3:BirthDate"/>
+     <xsd:element minOccurs="0" ref="xi3:BirthplaceName"/>
+     <xsd:element minOccurs="0" ref="xi3:OrganizationDepartment"/>
+     <xsd:element minOccurs="0" ref="Contact"/>
+     <xsd:element minOccurs="0" ref="FinancialAccount"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="IdentityDocumentReference"/>
+     <xsd:element minOccurs="0" ref="ResidenceAddress"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PickupType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:ActualPickupDate"/>
+     <xsd:element minOccurs="0" ref="xi3:ActualPickupTime"/>
+     <xsd:element minOccurs="0" ref="xi3:EarliestPickupDate"/>
+     <xsd:element minOccurs="0" ref="xi3:EarliestPickupTime"/>
+     <xsd:element minOccurs="0" ref="xi3:LatestPickupDate"/>
+     <xsd:element minOccurs="0" ref="xi3:LatestPickupTime"/>
+     <xsd:element minOccurs="0" ref="PickupLocation"/>
+     <xsd:element minOccurs="0" ref="PickupParty"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PriceListType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:StatusCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ValidityPeriod"/>
+     <xsd:element minOccurs="0" ref="PreviousPriceList"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="PriceType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:PriceAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:BaseQuantity"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:PriceChangeReason"/>
+     <xsd:element minOccurs="0" ref="xi3:PriceTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:PriceType"/>
+     <xsd:element minOccurs="0" ref="xi3:OrderableUnitFactorRate"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ValidityPeriod"/>
+     <xsd:element minOccurs="0" ref="PriceList"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="AllowanceCharge"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="RailTransportType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:TrainID"/>
+     <xsd:element minOccurs="0" ref="xi3:RailCarID"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ReceiptLineType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:ReceivedQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:ShortQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:RejectedQuantity"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:RejectReason"/>
+     <xsd:element minOccurs="0" ref="xi3:OversupplyQuantity"/>
+     <xsd:element maxOccurs="unbounded" ref="Item"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="RoadTransportType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:LicensePlateID"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="SecondaryHazardType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:PlacardNotation"/>
+     <xsd:element minOccurs="0" ref="xi3:PlacardEndorsement"/>
+     <xsd:element minOccurs="0" ref="xi3:EmergencyProceduresCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Extension"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ServiceFrequencyType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:WeekDayCode"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ServiceProviderPartyType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:ServiceTypeCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:ServiceType"/>
+     <xsd:element ref="Party"/>
+     <xsd:element minOccurs="0" ref="SellerContact"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ShipmentStageType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:TransportModeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:TransportMeansTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:TransitDirectionCode"/>
+     <xsd:element minOccurs="0" ref="xi3:PreCarriageIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:OnCarriageIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:EstimatedDeliveryDate"/>
+     <xsd:element minOccurs="0" ref="xi3:EstimatedDeliveryTime"/>
+     <xsd:element minOccurs="0" ref="xi3:RequiredDeliveryDate"/>
+     <xsd:element minOccurs="0" ref="xi3:RequiredDeliveryTime"/>
+     <xsd:element minOccurs="0" ref="xi3:LoadingSequenceID"/>
+     <xsd:element minOccurs="0" ref="xi3:SuccessiveSequenceID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Instructions"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:DemurrageInstructions"/>
+     <xsd:element minOccurs="0" ref="xi3:CrewQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:PassengerQuantity"/>
+     <xsd:element minOccurs="0" ref="TransitPeriod"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="CarrierParty"/>
+     <xsd:element minOccurs="0" ref="TransportMeans"/>
+     <xsd:element minOccurs="0" ref="LoadingPortLocation"/>
+     <xsd:element minOccurs="0" ref="UnloadingPortLocation"/>
+     <xsd:element minOccurs="0" ref="TransshipPortLocation"/>
+     <xsd:element minOccurs="0" ref="LoadingTransportEvent"/>
+     <xsd:element minOccurs="0" ref="ExaminationTransportEvent"/>
+     <xsd:element minOccurs="0" ref="AvailabilityTransportEvent"/>
+     <xsd:element minOccurs="0" ref="ExportationTransportEvent"/>
+     <xsd:element minOccurs="0" ref="DischargeTransportEvent"/>
+     <xsd:element minOccurs="0" ref="WarehousingTransportEvent"/>
+     <xsd:element minOccurs="0" ref="TakeoverTransportEvent"/>
+     <xsd:element minOccurs="0" ref="OptionalTakeoverTransportEvent"/>
+     <xsd:element minOccurs="0" ref="DropoffTransportEvent"/>
+     <xsd:element minOccurs="0" ref="ActualPickupTransportEvent"/>
+     <xsd:element minOccurs="0" ref="DeliveryTransportEvent"/>
+     <xsd:element minOccurs="0" ref="ReceiptTransportEvent"/>
+     <xsd:element minOccurs="0" ref="StorageTransportEvent"/>
+     <xsd:element minOccurs="0" ref="AcceptanceTransportEvent"/>
+     <xsd:element minOccurs="0" ref="TerminalOperatorParty"/>
+     <xsd:element minOccurs="0" ref="CustomsAgentParty"/>
+     <xsd:element minOccurs="0" ref="EstimatedTransitPeriod"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="FreightAllowanceCharge"/>
+     <xsd:element minOccurs="0" ref="FreightChargeLocation"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="DetentionTransportEvent"/>
+     <xsd:element minOccurs="0" ref="RequestedDepartureTransportEvent"/>
+     <xsd:element minOccurs="0" ref="RequestedArrivalTransportEvent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="RequestedWaypointTransportEvent"/>
+     <xsd:element minOccurs="0" ref="PlannedDepartureTransportEvent"/>
+     <xsd:element minOccurs="0" ref="PlannedArrivalTransportEvent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="PlannedWaypointTransportEvent"/>
+     <xsd:element minOccurs="0" ref="ActualDepartureTransportEvent"/>
+     <xsd:element minOccurs="0" ref="ActualWaypointTransportEvent"/>
+     <xsd:element minOccurs="0" ref="ActualArrivalTransportEvent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransportEvent"/>
+     <xsd:element minOccurs="0" ref="EstimatedDepartureTransportEvent"/>
+     <xsd:element minOccurs="0" ref="EstimatedArrivalTransportEvent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="PassengerPerson"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="DriverPerson"/>
+     <xsd:element minOccurs="0" ref="ReportingPerson"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="CrewMemberPerson"/>
+     <xsd:element minOccurs="0" ref="SecurityOfficerPerson"/>
+     <xsd:element minOccurs="0" ref="MasterPerson"/>
+     <xsd:element minOccurs="0" ref="ShipsSurgeonPerson"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ShipmentType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:ShippingPriorityLevelCode"/>
+     <xsd:element minOccurs="0" ref="xi3:HandlingCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:HandlingInstructions"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Information"/>
+     <xsd:element minOccurs="0" ref="xi3:GrossWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:NetWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:NetNetWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:GrossVolumeMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:NetVolumeMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:TotalGoodsItemQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:TotalTransportHandlingUnitQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:InsuranceValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:DeclaredCustomsValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:DeclaredForCarriageValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:DeclaredStatisticsValueAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:FreeOnBoardValueAmount"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:SpecialInstructions"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:DeliveryInstructions"/>
+     <xsd:element minOccurs="0" ref="xi3:SplitConsignmentIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:ConsignmentQuantity"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Consignment"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="GoodsItem"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ShipmentStage"/>
+     <xsd:element minOccurs="0" ref="Delivery"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransportHandlingUnit"/>
+     <xsd:element minOccurs="0" ref="ReturnAddress"/>
+     <xsd:element minOccurs="0" ref="OriginAddress"/>
+     <xsd:element minOccurs="0" ref="FirstArrivalPortLocation"/>
+     <xsd:element minOccurs="0" ref="LastExitPortLocation"/>
+     <xsd:element minOccurs="0" ref="ExportCountry"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="FreightAllowanceCharge"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="SignatureType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Note"/>
+     <xsd:element minOccurs="0" ref="xi3:ValidationDate"/>
+     <xsd:element minOccurs="0" ref="xi3:ValidationTime"/>
+     <xsd:element minOccurs="0" ref="xi3:ValidatorID"/>
+     <xsd:element minOccurs="0" ref="xi3:CanonicalizationMethod"/>
+     <xsd:element minOccurs="0" ref="xi3:SignatureMethod"/>
+     <xsd:element minOccurs="0" ref="SignatoryParty"/>
+     <xsd:element minOccurs="0" ref="DigitalSignatureAttachment"/>
+     <xsd:element minOccurs="0" ref="OriginalDocumentReference"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="StatusType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ConditionCode"/>
+     <xsd:element minOccurs="0" ref="xi3:ReferenceDate"/>
+     <xsd:element minOccurs="0" ref="xi3:ReferenceTime"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Description"/>
+     <xsd:element ref="xi3:StatusReasonCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:StatusReason"/>
+     <xsd:element minOccurs="0" ref="xi3:SequenceID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Text"/>
+     <xsd:element minOccurs="0" ref="xi3:IndicationIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:Percent"/>
+     <xsd:element minOccurs="0" ref="xi3:ReliabilityPercent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Condition"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="StowageType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:LocationID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Location"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="MeasurementDimension"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="SupplierPartyType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:CustomerAssignedAccountID"/>
+     <xsd:element minOccurs="0" ref="Party"/>
+     <xsd:element minOccurs="0" ref="DespatchContact"/>
+     <xsd:element minOccurs="0" ref="AccountingContact"/>
+     <xsd:element minOccurs="0" ref="SellerContact"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TaxCategoryType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:Name"/>
+     <xsd:element minOccurs="0" ref="xi3:Percent"/>
+     <xsd:element minOccurs="0" ref="xi3:BaseUnitMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:PerUnitAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:TaxExemptionReasonCode"/>
+     <xsd:element minOccurs="0" ref="xi3:TaxExemptionReason"/>
+     <xsd:element ref="TaxScheme"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TaxSchemeType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:Name"/>
+     <xsd:element minOccurs="0" ref="xi3:TaxTypeCode"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TaxSubtotalType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:TaxableAmount"/>
+     <xsd:element ref="xi3:TaxAmount"/>
+     <xsd:element minOccurs="0" ref="xi3:CalculationSequenceNumeric"/>
+     <xsd:element ref="TaxCategory"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TaxTotalType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:TaxAmount"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TaxSubtotal"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TemperatureType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:AttributeID"/>
+     <xsd:element ref="xi3:Measure"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Description"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TradingTermsType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Information"/>
+     <xsd:element minOccurs="0" ref="xi3:Reference"/>
+     <xsd:element minOccurs="0" ref="ApplicableAddress"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TransportEquipmentSealType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:SealIssuerTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:Condition"/>
+     <xsd:element minOccurs="0" ref="xi3:SealStatusCode"/>
+     <xsd:element minOccurs="0" ref="xi3:SealingPartyType"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TransportEquipmentType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:ReferencedConsignmentID"/>
+     <xsd:element minOccurs="0" ref="xi3:TransportEquipmentTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:ProviderTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:OwnerTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:SizeTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:DispositionCode"/>
+     <xsd:element minOccurs="0" ref="xi3:FullnessIndicationCode"/>
+     <xsd:element minOccurs="0" ref="xi3:RefrigerationOnIndicator"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Information"/>
+     <xsd:element minOccurs="0" ref="xi3:ReturnabilityIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:LegalStatusIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:AirFlowPercent"/>
+     <xsd:element minOccurs="0" ref="xi3:HumidityPercent"/>
+     <xsd:element minOccurs="0" ref="xi3:AnimalFoodApprovedIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:HumanFoodApprovedIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:DangerousGoodsApprovedIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:RefrigeratedIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:Characteristics"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:DamageRemarks"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Description"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:SpecialTransportRequirements"/>
+     <xsd:element minOccurs="0" ref="xi3:GrossWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:GrossVolumeMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:TareWeightMeasure"/>
+     <xsd:element minOccurs="0" ref="xi3:TrackingDeviceCode"/>
+     <xsd:element minOccurs="0" ref="xi3:PowerIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:TraceID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="MeasurementDimension"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransportEquipmentSeal"/>
+     <xsd:element minOccurs="0" ref="MinimumTemperature"/>
+     <xsd:element minOccurs="0" ref="MaximumTemperature"/>
+     <xsd:element minOccurs="0" ref="ProviderParty"/>
+     <xsd:element minOccurs="0" ref="LoadingProofParty"/>
+     <xsd:element minOccurs="0" ref="SupplierParty"/>
+     <xsd:element minOccurs="0" ref="OwnerParty"/>
+     <xsd:element minOccurs="0" ref="OperatingParty"/>
+     <xsd:element minOccurs="0" ref="LoadingLocation"/>
+     <xsd:element minOccurs="0" ref="UnloadingLocation"/>
+     <xsd:element minOccurs="0" ref="StorageLocation"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="PositioningTransportEvent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="QuarantineTransportEvent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="DeliveryTransportEvent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="PickupTransportEvent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="HandlingTransportEvent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="LoadingTransportEvent"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransportEvent"/>
+     <xsd:element minOccurs="0" ref="ApplicableTransportMeans"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="HaulageTradingTerms"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="HazardousGoodsTransit"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="PackagedTransportHandlingUnit"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ServiceAllowanceCharge"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="FreightAllowanceCharge"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="AttachedTransportEquipment"/>
+     <xsd:element minOccurs="0" ref="Delivery"/>
+     <xsd:element minOccurs="0" ref="Pickup"/>
+     <xsd:element minOccurs="0" ref="Despatch"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ShipmentDocumentReference"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ContainedInTransportEquipment"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Package"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="GoodsItem"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TransportEventType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:IdentificationID"/>
+     <xsd:element minOccurs="0" ref="xi3:OccurrenceDate"/>
+     <xsd:element minOccurs="0" ref="xi3:OccurrenceTime"/>
+     <xsd:element minOccurs="0" ref="xi3:TransportEventTypeCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:Description"/>
+     <xsd:element minOccurs="0" ref="xi3:CompletionIndicator"/>
+     <xsd:element minOccurs="0" ref="ReportedShipment"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="CurrentStatus"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Contact"/>
+     <xsd:element minOccurs="0" ref="Location"/>
+     <xsd:element minOccurs="0" ref="Signature"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Period"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TransportHandlingUnitType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:ID"/>
+     <xsd:element minOccurs="0" ref="xi3:TransportHandlingUnitTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:HandlingCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:HandlingInstructions"/>
+     <xsd:element minOccurs="0" ref="xi3:HazardousRiskIndicator"/>
+     <xsd:element minOccurs="0" ref="xi3:TotalGoodsItemQuantity"/>
+     <xsd:element minOccurs="0" ref="xi3:TotalPackageQuantity"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:DamageRemarks"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:ShippingMarks"/>
+     <xsd:element minOccurs="0" ref="xi3:TraceID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="HandlingUnitDespatchLine"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ActualPackage"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ReceivedHandlingUnitReceiptLine"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransportEquipment"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransportMeans"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="HazardousGoodsTransit"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="MeasurementDimension"/>
+     <xsd:element minOccurs="0" ref="MinimumTemperature"/>
+     <xsd:element minOccurs="0" ref="MaximumTemperature"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="GoodsItem"/>
+     <xsd:element minOccurs="0" ref="FloorSpaceMeasurementDimension"/>
+     <xsd:element minOccurs="0" ref="PalletSpaceMeasurementDimension"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ShipmentDocumentReference"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Status"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="CustomsDeclaration"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ReferencedShipment"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="Package"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TransportMeansType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi3:JourneyID"/>
+     <xsd:element minOccurs="0" ref="xi3:RegistrationNationalityID"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:RegistrationNationality"/>
+     <xsd:element minOccurs="0" ref="xi3:DirectionCode"/>
+     <xsd:element minOccurs="0" ref="xi3:TransportMeansTypeCode"/>
+     <xsd:element minOccurs="0" ref="xi3:TradeServiceCode"/>
+     <xsd:element minOccurs="0" ref="Stowage"/>
+     <xsd:element minOccurs="0" ref="AirTransport"/>
+     <xsd:element minOccurs="0" ref="RoadTransport"/>
+     <xsd:element minOccurs="0" ref="RailTransport"/>
+     <xsd:element minOccurs="0" ref="MaritimeTransport"/>
+     <xsd:element minOccurs="0" ref="OwnerParty"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="MeasurementDimension"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="TransportationServiceType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:TransportServiceCode"/>
+     <xsd:element minOccurs="0" ref="xi3:TariffClassCode"/>
+     <xsd:element minOccurs="0" ref="xi3:Priority"/>
+     <xsd:element minOccurs="0" ref="xi3:FreightRateClassCode"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="xi3:TransportationServiceDescription"/>
+     <xsd:element minOccurs="0" ref="xi3:TransportationServiceDetailsURI"/>
+     <xsd:element minOccurs="0" ref="xi3:NominationDate"/>
+     <xsd:element minOccurs="0" ref="xi3:NominationTime"/>
+     <xsd:element minOccurs="0" ref="xi3:Name"/>
+     <xsd:element minOccurs="0" ref="xi3:SequenceNumeric"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransportEquipment"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="SupportedTransportEquipment"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="UnsupportedTransportEquipment"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="CommodityClassification"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="SupportedCommodityClassification"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="UnsupportedCommodityClassification"/>
+     <xsd:element minOccurs="0" ref="TotalCapacityDimension"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ShipmentStage"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="TransportEvent"/>
+     <xsd:element minOccurs="0" ref="ResponsibleTransportServiceProviderParty"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="EnvironmentalEmission"/>
+     <xsd:element minOccurs="0" ref="EstimatedDurationPeriod"/>
+     <xsd:element minOccurs="0" maxOccurs="unbounded" ref="ScheduledServiceFrequency"/>
+    </xsd:sequence>
+   </xsd:complexType>
+  </xsd:schema>
+  <xsd:schema targetNamespace="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:xi1="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:xi2="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:xi3="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:xi4="http://mfin.gov.rs/srbdt/srbdtext" xmlns:xi8="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2" xmlns:xi9="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2" xmlns:xi10="urn:eFaktura:MinFinrs:envelop:schema" xmlns:xi11="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2">
+   <xsd:import namespace="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2"/>
+   <xsd:element name="AccountFormatCode" type="AccountFormatCodeType"/>
+   <xsd:element name="AccountTypeCode" type="AccountTypeCodeType"/>
+   <xsd:element name="AccountingCost" type="AccountingCostType"/>
+   <xsd:element name="ActualDeliveryDate" type="ActualDeliveryDateType"/>
+   <xsd:element name="ActualDeliveryTime" type="ActualDeliveryTimeType"/>
+   <xsd:element name="ActualDespatchDate" type="ActualDespatchDateType"/>
+   <xsd:element name="ActualDespatchTime" type="ActualDespatchTimeType"/>
+   <xsd:element name="ActualPickupDate" type="ActualPickupDateType"/>
+   <xsd:element name="ActualPickupTime" type="ActualPickupTimeType"/>
+   <xsd:element name="AdditionalInformation" type="AdditionalInformationType"/>
+   <xsd:element name="AddressFormatCode" type="AddressFormatCodeType"/>
+   <xsd:element name="AirFlowPercent" type="AirFlowPercentType"/>
+   <xsd:element name="AircraftID" type="AircraftIDType"/>
+   <xsd:element name="AliasName" type="AliasNameType"/>
+   <xsd:element name="AllowanceChargeReason" type="AllowanceChargeReasonType"/>
+   <xsd:element name="AllowanceChargeReasonCode" type="AllowanceChargeReasonCodeType"/>
+   <xsd:element name="Amount" type="AmountType"/>
+   <xsd:element name="AnimalFoodApprovedIndicator" type="AnimalFoodApprovedIndicatorType"/>
+   <xsd:element name="AnimalFoodIndicator" type="AnimalFoodIndicatorType"/>
+   <xsd:element name="AttributeID" type="AttributeIDType"/>
+   <xsd:element name="BackorderQuantity" type="BackorderQuantityType"/>
+   <xsd:element name="BackorderReason" type="BackorderReasonType"/>
+   <xsd:element name="BarcodeSymbologyID" type="BarcodeSymbologyIDType"/>
+   <xsd:element name="BaseAmount" type="BaseAmountType"/>
+   <xsd:element name="BaseQuantity" type="BaseQuantityType"/>
+   <xsd:element name="BaseUnitMeasure" type="BaseUnitMeasureType"/>
+   <xsd:element name="BatchQuantity" type="BatchQuantityType"/>
+   <xsd:element name="BestBeforeDate" type="BestBeforeDateType"/>
+   <xsd:element name="BirthDate" type="BirthDateType"/>
+   <xsd:element name="BirthplaceName" type="BirthplaceNameType"/>
+   <xsd:element name="BrokerAssignedID" type="BrokerAssignedIDType"/>
+   <xsd:element name="BuildingNumber" type="BuildingNumberType"/>
+   <xsd:element name="BulkCargoIndicator" type="BulkCargoIndicatorType"/>
+   <xsd:element name="CalculationMethodCode" type="CalculationMethodCodeType"/>
+   <xsd:element name="CalculationRate" type="CalculationRateType"/>
+   <xsd:element name="CalculationSequenceNumeric" type="CalculationSequenceNumericType"/>
+   <xsd:element name="CanonicalizationMethod" type="CanonicalizationMethodType"/>
+   <xsd:element name="CargoTypeCode" type="CargoTypeCodeType"/>
+   <xsd:element name="CarrierAssignedID" type="CarrierAssignedIDType"/>
+   <xsd:element name="CarrierServiceInstructions" type="CarrierServiceInstructionsType"/>
+   <xsd:element name="CategoryName" type="CategoryNameType"/>
+   <xsd:element name="CharacterSetCode" type="CharacterSetCodeType"/>
+   <xsd:element name="Characteristics" type="CharacteristicsType"/>
+   <xsd:element name="ChargeIndicator" type="ChargeIndicatorType"/>
+   <xsd:element name="ChargeableQuantity" type="ChargeableQuantityType"/>
+   <xsd:element name="ChargeableWeightMeasure" type="ChargeableWeightMeasureType"/>
+   <xsd:element name="ChildConsignmentQuantity" type="ChildConsignmentQuantityType"/>
+   <xsd:element name="CityName" type="CityNameType"/>
+   <xsd:element name="CommodityCode" type="CommodityCodeType"/>
+   <xsd:element name="CompanyID" type="CompanyIDType"/>
+   <xsd:element name="CompanyLegalForm" type="CompanyLegalFormType"/>
+   <xsd:element name="CompletionIndicator" type="CompletionIndicatorType"/>
+   <xsd:element name="Condition" type="ConditionType"/>
+   <xsd:element name="ConditionCode" type="ConditionCodeType"/>
+   <xsd:element name="ConsigneeAssignedID" type="ConsigneeAssignedIDType"/>
+   <xsd:element name="ConsignmentQuantity" type="ConsignmentQuantityType"/>
+   <xsd:element name="ConsignorAssignedID" type="ConsignorAssignedIDType"/>
+   <xsd:element name="ConsolidatableIndicator" type="ConsolidatableIndicatorType"/>
+   <xsd:element name="ConsumerUnitQuantity" type="ConsumerUnitQuantityType"/>
+   <xsd:element name="ContainerizedIndicator" type="ContainerizedIndicatorType"/>
+   <xsd:element name="ContractType" type="ContractTypeType"/>
+   <xsd:element name="ContractTypeCode" type="ContractTypeCodeType"/>
+   <xsd:element name="ContractedCarrierAssignedID" type="ContractedCarrierAssignedIDType"/>
+   <xsd:element name="CopyIndicator" type="CopyIndicatorType"/>
+   <xsd:element name="CountrySubentity" type="CountrySubentityType"/>
+   <xsd:element name="CountrySubentityCode" type="CountrySubentityCodeType"/>
+   <xsd:element name="CrewQuantity" type="CrewQuantityType"/>
+   <xsd:element name="CurrencyCode" type="CurrencyCodeType"/>
+   <xsd:element name="CustomerAssignedAccountID" type="CustomerAssignedAccountIDType"/>
+   <xsd:element name="CustomerReference" type="CustomerReferenceType"/>
+   <xsd:element name="CustomizationID" type="CustomizationIDType"/>
+   <xsd:element name="CustomsClearanceServiceInstructions" type="CustomsClearanceServiceInstructionsType"/>
+   <xsd:element name="CustomsImportClassifiedIndicator" type="CustomsImportClassifiedIndicatorType"/>
+   <xsd:element name="CustomsStatusCode" type="CustomsStatusCodeType"/>
+   <xsd:element name="CustomsTariffQuantity" type="CustomsTariffQuantityType"/>
+   <xsd:element name="DamageRemarks" type="DamageRemarksType"/>
+   <xsd:element name="DangerousGoodsApprovedIndicator" type="DangerousGoodsApprovedIndicatorType"/>
+   <xsd:element name="Date" type="DateType"/>
+   <xsd:element name="DeclaredCustomsValueAmount" type="DeclaredCustomsValueAmountType"/>
+   <xsd:element name="DeclaredForCarriageValueAmount" type="DeclaredForCarriageValueAmountType"/>
+   <xsd:element name="DeclaredStatisticsValueAmount" type="DeclaredStatisticsValueAmountType"/>
+   <xsd:element name="DeliveredQuantity" type="DeliveredQuantityType"/>
+   <xsd:element name="DeliveryInstructions" type="DeliveryInstructionsType"/>
+   <xsd:element name="DemurrageInstructions" type="DemurrageInstructionsType"/>
+   <xsd:element name="Description" type="DescriptionType"/>
+   <xsd:element name="DespatchAdviceTypeCode" type="DespatchAdviceTypeCodeType"/>
+   <xsd:element name="DirectionCode" type="DirectionCodeType"/>
+   <xsd:element name="DispositionCode" type="DispositionCodeType"/>
+   <xsd:element name="DocumentDescription" type="DocumentDescriptionType"/>
+   <xsd:element name="DocumentHash" type="DocumentHashType"/>
+   <xsd:element name="DocumentStatusCode" type="DocumentStatusCodeType"/>
+   <xsd:element name="DocumentType" type="DocumentTypeType"/>
+   <xsd:element name="EarliestPickupDate" type="EarliestPickupDateType"/>
+   <xsd:element name="EarliestPickupTime" type="EarliestPickupTimeType"/>
+   <xsd:element name="ElectronicMail" type="ElectronicMailType"/>
+   <xsd:element name="EmbeddedDocumentBinaryObject" type="EmbeddedDocumentBinaryObjectType"/>
+   <xsd:element name="EmergencyProceduresCode" type="EmergencyProceduresCodeType"/>
+   <xsd:element name="EncodingCode" type="EncodingCodeType"/>
+   <xsd:element name="EndDate" type="EndDateType"/>
+   <xsd:element name="EndpointID" type="EndpointIDType"/>
+   <xsd:element name="EnvironmentalEmissionTypeCode" type="EnvironmentalEmissionTypeCodeType"/>
+   <xsd:element name="EstimatedDeliveryDate" type="EstimatedDeliveryDateType"/>
+   <xsd:element name="EstimatedDeliveryTime" type="EstimatedDeliveryTimeType"/>
+   <xsd:element name="ExchangeMarketID" type="ExchangeMarketIDType"/>
+   <xsd:element name="ExemptionReason" type="ExemptionReasonType"/>
+   <xsd:element name="ExemptionReasonCode" type="ExemptionReasonCodeType"/>
+   <xsd:element name="ExpiryDate" type="ExpiryDateType"/>
+   <xsd:element name="ExpiryTime" type="ExpiryTimeType"/>
+   <xsd:element name="Extension" type="ExtensionType"/>
+   <xsd:element name="FamilyName" type="FamilyNameType"/>
+   <xsd:element name="FileName" type="FileNameType"/>
+   <xsd:element name="FirstName" type="FirstNameType"/>
+   <xsd:element name="FormatCode" type="FormatCodeType"/>
+   <xsd:element name="ForwarderServiceInstructions" type="ForwarderServiceInstructionsType"/>
+   <xsd:element name="FreeOnBoardValueAmount" type="FreeOnBoardValueAmountType"/>
+   <xsd:element name="FreightForwarderAssignedID" type="FreightForwarderAssignedIDType"/>
+   <xsd:element name="FreightRateClassCode" type="FreightRateClassCodeType"/>
+   <xsd:element name="FullnessIndicationCode" type="FullnessIndicationCodeType"/>
+   <xsd:element name="GenderCode" type="GenderCodeType"/>
+   <xsd:element name="GeneralCargoIndicator" type="GeneralCargoIndicatorType"/>
+   <xsd:element name="GrossTonnageMeasure" type="GrossTonnageMeasureType"/>
+   <xsd:element name="GrossVolumeMeasure" type="GrossVolumeMeasureType"/>
+   <xsd:element name="GrossWeightMeasure" type="GrossWeightMeasureType"/>
+   <xsd:element name="HandlingCode" type="HandlingCodeType"/>
+   <xsd:element name="HandlingInstructions" type="HandlingInstructionsType"/>
+   <xsd:element name="HashAlgorithmMethod" type="HashAlgorithmMethodType"/>
+   <xsd:element name="HaulageInstructions" type="HaulageInstructionsType"/>
+   <xsd:element name="HazardClassID" type="HazardClassIDType"/>
+   <xsd:element name="HazardousCategoryCode" type="HazardousCategoryCodeType"/>
+   <xsd:element name="HazardousRegulationCode" type="HazardousRegulationCodeType"/>
+   <xsd:element name="HazardousRiskIndicator" type="HazardousRiskIndicatorType"/>
+   <xsd:element name="HumanFoodApprovedIndicator" type="HumanFoodApprovedIndicatorType"/>
+   <xsd:element name="HumanFoodIndicator" type="HumanFoodIndicatorType"/>
+   <xsd:element name="HumidityPercent" type="HumidityPercentType"/>
+   <xsd:element name="ID" type="IDType"/>
+   <xsd:element name="IdentificationCode" type="IdentificationCodeType"/>
+   <xsd:element name="IdentificationID" type="IdentificationIDType"/>
+   <xsd:element name="IndicationIndicator" type="IndicationIndicatorType"/>
+   <xsd:element name="Information" type="InformationType"/>
+   <xsd:element name="InhalationToxicityZoneCode" type="InhalationToxicityZoneCodeType"/>
+   <xsd:element name="Instructions" type="InstructionsType"/>
+   <xsd:element name="InsurancePremiumAmount" type="InsurancePremiumAmountType"/>
+   <xsd:element name="InsuranceValueAmount" type="InsuranceValueAmountType"/>
+   <xsd:element name="InvoicedQuantity" type="InvoicedQuantityType"/>
+   <xsd:element name="IssueDate" type="IssueDateType"/>
+   <xsd:element name="IssueTime" type="IssueTimeType"/>
+   <xsd:element name="ItemClassificationCode" type="ItemClassificationCodeType"/>
+   <xsd:element name="JobTitle" type="JobTitleType"/>
+   <xsd:element name="JourneyID" type="JourneyIDType"/>
+   <xsd:element name="LatestPickupDate" type="LatestPickupDateType"/>
+   <xsd:element name="LatestPickupTime" type="LatestPickupTimeType"/>
+   <xsd:element name="LegalStatusIndicator" type="LegalStatusIndicatorType"/>
+   <xsd:element name="LicensePlateID" type="LicensePlateIDType"/>
+   <xsd:element name="Line" type="LineType"/>
+   <xsd:element name="LineCountNumeric" type="LineCountNumericType"/>
+   <xsd:element name="LineExtensionAmount" type="LineExtensionAmountType"/>
+   <xsd:element name="LineID" type="LineIDType"/>
+   <xsd:element name="LineStatusCode" type="LineStatusCodeType"/>
+   <xsd:element name="LivestockIndicator" type="LivestockIndicatorType"/>
+   <xsd:element name="LoadingLengthMeasure" type="LoadingLengthMeasureType"/>
+   <xsd:element name="LoadingSequenceID" type="LoadingSequenceIDType"/>
+   <xsd:element name="Location" type="LocationType"/>
+   <xsd:element name="LocationID" type="LocationIDType"/>
+   <xsd:element name="LogoReferenceID" type="LogoReferenceIDType"/>
+   <xsd:element name="LotNumberID" type="LotNumberIDType"/>
+   <xsd:element name="LowerOrangeHazardPlacardID" type="LowerOrangeHazardPlacardIDType"/>
+   <xsd:element name="ManufactureDate" type="ManufactureDateType"/>
+   <xsd:element name="ManufactureTime" type="ManufactureTimeType"/>
+   <xsd:element name="MarkingID" type="MarkingIDType"/>
+   <xsd:element name="MathematicOperatorCode" type="MathematicOperatorCodeType"/>
+   <xsd:element name="MaximumMeasure" type="MaximumMeasureType"/>
+   <xsd:element name="MaximumQuantity" type="MaximumQuantityType"/>
+   <xsd:element name="Measure" type="MeasureType"/>
+   <xsd:element name="MedicalFirstAidGuideCode" type="MedicalFirstAidGuideCodeType"/>
+   <xsd:element name="MiddleName" type="MiddleNameType"/>
+   <xsd:element name="MimeCode" type="MimeCodeType"/>
+   <xsd:element name="MinimumMeasure" type="MinimumMeasureType"/>
+   <xsd:element name="MinimumQuantity" type="MinimumQuantityType"/>
+   <xsd:element name="MultiplierFactorNumeric" type="MultiplierFactorNumericType"/>
+   <xsd:element name="Name" type="NameType"/>
+   <xsd:element name="NameSuffix" type="NameSuffixType"/>
+   <xsd:element name="NationalityID" type="NationalityIDType"/>
+   <xsd:element name="NatureCode" type="NatureCodeType"/>
+   <xsd:element name="NetNetWeightMeasure" type="NetNetWeightMeasureType"/>
+   <xsd:element name="NetTonnageMeasure" type="NetTonnageMeasureType"/>
+   <xsd:element name="NetVolumeMeasure" type="NetVolumeMeasureType"/>
+   <xsd:element name="NetWeightMeasure" type="NetWeightMeasureType"/>
+   <xsd:element name="NominationDate" type="NominationDateType"/>
+   <xsd:element name="NominationTime" type="NominationTimeType"/>
+   <xsd:element name="Note" type="NoteType"/>
+   <xsd:element name="OccurrenceDate" type="OccurrenceDateType"/>
+   <xsd:element name="OccurrenceTime" type="OccurrenceTimeType"/>
+   <xsd:element name="OnCarriageIndicator" type="OnCarriageIndicatorType"/>
+   <xsd:element name="OrderTypeCode" type="OrderTypeCodeType"/>
+   <xsd:element name="OrderableUnitFactorRate" type="OrderableUnitFactorRateType"/>
+   <xsd:element name="OrganizationDepartment" type="OrganizationDepartmentType"/>
+   <xsd:element name="OtherName" type="OtherNameType"/>
+   <xsd:element name="OutstandingQuantity" type="OutstandingQuantityType"/>
+   <xsd:element name="OutstandingReason" type="OutstandingReasonType"/>
+   <xsd:element name="OversupplyQuantity" type="OversupplyQuantityType"/>
+   <xsd:element name="OwnerTypeCode" type="OwnerTypeCodeType"/>
+   <xsd:element name="PackQuantity" type="PackQuantityType"/>
+   <xsd:element name="PackSizeNumeric" type="PackSizeNumericType"/>
+   <xsd:element name="PackageLevelCode" type="PackageLevelCodeType"/>
+   <xsd:element name="PackagingTypeCode" type="PackagingTypeCodeType"/>
+   <xsd:element name="PackingCriteriaCode" type="PackingCriteriaCodeType"/>
+   <xsd:element name="PackingMaterial" type="PackingMaterialType"/>
+   <xsd:element name="PassengerQuantity" type="PassengerQuantityType"/>
+   <xsd:element name="PaymentMeansID" type="PaymentMeansIDType"/>
+   <xsd:element name="PaymentNote" type="PaymentNoteType"/>
+   <xsd:element name="PenaltySurchargePercent" type="PenaltySurchargePercentType"/>
+   <xsd:element name="PerUnitAmount" type="PerUnitAmountType"/>
+   <xsd:element name="Percent" type="PercentType"/>
+   <xsd:element name="PerformingCarrierAssignedID" type="PerformingCarrierAssignedIDType"/>
+   <xsd:element name="PlacardEndorsement" type="PlacardEndorsementType"/>
+   <xsd:element name="PlacardNotation" type="PlacardNotationType"/>
+   <xsd:element name="PostalZone" type="PostalZoneType"/>
+   <xsd:element name="PowerIndicator" type="PowerIndicatorType"/>
+   <xsd:element name="PreCarriageIndicator" type="PreCarriageIndicatorType"/>
+   <xsd:element name="PreferenceCriterionCode" type="PreferenceCriterionCodeType"/>
+   <xsd:element name="PrepaidPaymentReferenceID" type="PrepaidPaymentReferenceIDType"/>
+   <xsd:element name="PriceAmount" type="PriceAmountType"/>
+   <xsd:element name="PriceChangeReason" type="PriceChangeReasonType"/>
+   <xsd:element name="PriceType" type="PriceTypeType"/>
+   <xsd:element name="PriceTypeCode" type="PriceTypeCodeType"/>
+   <xsd:element name="Priority" type="PriorityType"/>
+   <xsd:element name="ProductTraceID" type="ProductTraceIDType"/>
+   <xsd:element name="ProfileExecutionID" type="ProfileExecutionIDType"/>
+   <xsd:element name="ProfileID" type="ProfileIDType"/>
+   <xsd:element name="ProviderTypeCode" type="ProviderTypeCodeType"/>
+   <xsd:element name="Quantity" type="QuantityType"/>
+   <xsd:element name="RadioCallSignID" type="RadioCallSignIDType"/>
+   <xsd:element name="RailCarID" type="RailCarIDType"/>
+   <xsd:element name="ReceivedQuantity" type="ReceivedQuantityType"/>
+   <xsd:element name="Reference" type="ReferenceType"/>
+   <xsd:element name="ReferenceDate" type="ReferenceDateType"/>
+   <xsd:element name="ReferenceTime" type="ReferenceTimeType"/>
+   <xsd:element name="ReferencedConsignmentID" type="ReferencedConsignmentIDType"/>
+   <xsd:element name="RefrigeratedIndicator" type="RefrigeratedIndicatorType"/>
+   <xsd:element name="RefrigerationOnIndicator" type="RefrigerationOnIndicatorType"/>
+   <xsd:element name="RegistrationName" type="RegistrationNameType"/>
+   <xsd:element name="RegistrationNationality" type="RegistrationNationalityType"/>
+   <xsd:element name="RegistrationNationalityID" type="RegistrationNationalityIDType"/>
+   <xsd:element name="RejectReason" type="RejectReasonType"/>
+   <xsd:element name="RejectedQuantity" type="RejectedQuantityType"/>
+   <xsd:element name="ReliabilityPercent" type="ReliabilityPercentType"/>
+   <xsd:element name="Remarks" type="RemarksType"/>
+   <xsd:element name="RequiredCustomsID" type="RequiredCustomsIDType"/>
+   <xsd:element name="RequiredDeliveryDate" type="RequiredDeliveryDateType"/>
+   <xsd:element name="RequiredDeliveryTime" type="RequiredDeliveryTimeType"/>
+   <xsd:element name="ReturnabilityIndicator" type="ReturnabilityIndicatorType"/>
+   <xsd:element name="ReturnableMaterialIndicator" type="ReturnableMaterialIndicatorType"/>
+   <xsd:element name="ReturnableQuantity" type="ReturnableQuantityType"/>
+   <xsd:element name="SalesOrderID" type="SalesOrderIDType"/>
+   <xsd:element name="SalesOrderLineID" type="SalesOrderLineIDType"/>
+   <xsd:element name="SealIssuerTypeCode" type="SealIssuerTypeCodeType"/>
+   <xsd:element name="SealStatusCode" type="SealStatusCodeType"/>
+   <xsd:element name="SealingPartyType" type="SealingPartyTypeType"/>
+   <xsd:element name="SequenceID" type="SequenceIDType"/>
+   <xsd:element name="SequenceNumberID" type="SequenceNumberIDType"/>
+   <xsd:element name="SequenceNumeric" type="SequenceNumericType"/>
+   <xsd:element name="SerialID" type="SerialIDType"/>
+   <xsd:element name="ServiceType" type="ServiceTypeType"/>
+   <xsd:element name="ServiceTypeCode" type="ServiceTypeCodeType"/>
+   <xsd:element name="SettlementDiscountPercent" type="SettlementDiscountPercentType"/>
+   <xsd:element name="ShippingMarks" type="ShippingMarksType"/>
+   <xsd:element name="ShippingPriorityLevelCode" type="ShippingPriorityLevelCodeType"/>
+   <xsd:element name="ShipsRequirements" type="ShipsRequirementsType"/>
+   <xsd:element name="ShortQuantity" type="ShortQuantityType"/>
+   <xsd:element name="SignatureMethod" type="SignatureMethodType"/>
+   <xsd:element name="SizeTypeCode" type="SizeTypeCodeType"/>
+   <xsd:element name="SourceCurrencyBaseRate" type="SourceCurrencyBaseRateType"/>
+   <xsd:element name="SourceCurrencyCode" type="SourceCurrencyCodeType"/>
+   <xsd:element name="SpecialInstructions" type="SpecialInstructionsType"/>
+   <xsd:element name="SpecialSecurityIndicator" type="SpecialSecurityIndicatorType"/>
+   <xsd:element name="SpecialServiceInstructions" type="SpecialServiceInstructionsType"/>
+   <xsd:element name="SpecialTerms" type="SpecialTermsType"/>
+   <xsd:element name="SpecialTransportRequirements" type="SpecialTransportRequirementsType"/>
+   <xsd:element name="SplitConsignmentIndicator" type="SplitConsignmentIndicatorType"/>
+   <xsd:element name="StartDate" type="StartDateType"/>
+   <xsd:element name="StatusCode" type="StatusCodeType"/>
+   <xsd:element name="StatusReason" type="StatusReasonType"/>
+   <xsd:element name="StatusReasonCode" type="StatusReasonCodeType"/>
+   <xsd:element name="StreetName" type="StreetNameType"/>
+   <xsd:element name="SuccessiveSequenceID" type="SuccessiveSequenceIDType"/>
+   <xsd:element name="SummaryDescription" type="SummaryDescriptionType"/>
+   <xsd:element name="SupplierAssignedAccountID" type="SupplierAssignedAccountIDType"/>
+   <xsd:element name="TareWeightMeasure" type="TareWeightMeasureType"/>
+   <xsd:element name="TargetCurrencyBaseRate" type="TargetCurrencyBaseRateType"/>
+   <xsd:element name="TargetCurrencyCode" type="TargetCurrencyCodeType"/>
+   <xsd:element name="TariffClassCode" type="TariffClassCodeType"/>
+   <xsd:element name="TariffCode" type="TariffCodeType"/>
+   <xsd:element name="TariffDescription" type="TariffDescriptionType"/>
+   <xsd:element name="TaxAmount" type="TaxAmountType"/>
+   <xsd:element name="TaxExemptionReason" type="TaxExemptionReasonType"/>
+   <xsd:element name="TaxExemptionReasonCode" type="TaxExemptionReasonCodeType"/>
+   <xsd:element name="TaxLevelCode" type="TaxLevelCodeType"/>
+   <xsd:element name="TaxTypeCode" type="TaxTypeCodeType"/>
+   <xsd:element name="TaxableAmount" type="TaxableAmountType"/>
+   <xsd:element name="TechnicalName" type="TechnicalNameType"/>
+   <xsd:element name="Telefax" type="TelefaxType"/>
+   <xsd:element name="Telephone" type="TelephoneType"/>
+   <xsd:element name="Text" type="TextType"/>
+   <xsd:element name="ThirdPartyPayerIndicator" type="ThirdPartyPayerIndicatorType"/>
+   <xsd:element name="Title" type="TitleType"/>
+   <xsd:element name="TotalGoodsItemQuantity" type="TotalGoodsItemQuantityType"/>
+   <xsd:element name="TotalInvoiceAmount" type="TotalInvoiceAmountType"/>
+   <xsd:element name="TotalPackageQuantity" type="TotalPackageQuantityType"/>
+   <xsd:element name="TotalPackagesQuantity" type="TotalPackagesQuantityType"/>
+   <xsd:element name="TotalTransportHandlingUnitQuantity" type="TotalTransportHandlingUnitQuantityType"/>
+   <xsd:element name="TraceID" type="TraceIDType"/>
+   <xsd:element name="TrackingDeviceCode" type="TrackingDeviceCodeType"/>
+   <xsd:element name="TrackingID" type="TrackingIDType"/>
+   <xsd:element name="TradeServiceCode" type="TradeServiceCodeType"/>
+   <xsd:element name="TrainID" type="TrainIDType"/>
+   <xsd:element name="TransitDirectionCode" type="TransitDirectionCodeType"/>
+   <xsd:element name="TransportAuthorizationCode" type="TransportAuthorizationCodeType"/>
+   <xsd:element name="TransportEmergencyCardCode" type="TransportEmergencyCardCodeType"/>
+   <xsd:element name="TransportEquipmentTypeCode" type="TransportEquipmentTypeCodeType"/>
+   <xsd:element name="TransportEventTypeCode" type="TransportEventTypeCodeType"/>
+   <xsd:element name="TransportHandlingUnitTypeCode" type="TransportHandlingUnitTypeCodeType"/>
+   <xsd:element name="TransportMeansTypeCode" type="TransportMeansTypeCodeType"/>
+   <xsd:element name="TransportModeCode" type="TransportModeCodeType"/>
+   <xsd:element name="TransportServiceCode" type="TransportServiceCodeType"/>
+   <xsd:element name="TransportationServiceDescription" type="TransportationServiceDescriptionType"/>
+   <xsd:element name="TransportationServiceDetailsURI" type="TransportationServiceDetailsURIType"/>
+   <xsd:element name="UBLVersionID" type="UBLVersionIDType"/>
+   <xsd:element name="UNDGCode" type="UNDGCodeType"/>
+   <xsd:element name="URI" type="URIType"/>
+   <xsd:element name="UUID" type="UUIDType"/>
+   <xsd:element name="UpperOrangeHazardPlacardID" type="UpperOrangeHazardPlacardIDType"/>
+   <xsd:element name="ValidationDate" type="ValidationDateType"/>
+   <xsd:element name="ValidationTime" type="ValidationTimeType"/>
+   <xsd:element name="ValidatorID" type="ValidatorIDType"/>
+   <xsd:element name="Value" type="ValueType"/>
+   <xsd:element name="ValueAmount" type="ValueAmountType"/>
+   <xsd:element name="ValueMeasure" type="ValueMeasureType"/>
+   <xsd:element name="VersionID" type="VersionIDType"/>
+   <xsd:element name="VesselID" type="VesselIDType"/>
+   <xsd:element name="VesselName" type="VesselNameType"/>
+   <xsd:element name="WebsiteURI" type="WebsiteURIType"/>
+   <xsd:element name="WeekDayCode" type="WeekDayCodeType"/>
+   <xsd:complexType name="AccountFormatCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AccountTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AccountingCostType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ActualDeliveryDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ActualDeliveryTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ActualDespatchDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ActualDespatchTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ActualPickupDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ActualPickupTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AdditionalInformationType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AddressFormatCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AirFlowPercentType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:PercentType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AircraftIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AliasNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AllowanceChargeReasonCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AllowanceChargeReasonType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AnimalFoodApprovedIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AnimalFoodIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="AttributeIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BackorderQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BackorderReasonType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BarcodeSymbologyIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BaseAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BaseQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BaseUnitMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BatchQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BestBeforeDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BirthDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BirthplaceNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BrokerAssignedIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BuildingNumberType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="BulkCargoIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CalculationMethodCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CalculationRateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:RateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CalculationSequenceNumericType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NumericType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CanonicalizationMethodType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CargoTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CarrierAssignedIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CarrierServiceInstructionsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CategoryNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CharacterSetCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CharacteristicsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ChargeIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ChargeableQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ChargeableWeightMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ChildConsignmentQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CityNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CommodityCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CompanyIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CompanyLegalFormType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CompletionIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ConditionCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ConditionType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ConsigneeAssignedIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ConsignmentQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ConsignorAssignedIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ConsolidatableIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ConsumerUnitQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ContainerizedIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ContractTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ContractTypeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ContractedCarrierAssignedIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CopyIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CountrySubentityCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CountrySubentityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CrewQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CurrencyCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CustomerAssignedAccountIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CustomerReferenceType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CustomizationIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CustomsClearanceServiceInstructionsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CustomsImportClassifiedIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CustomsStatusCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="CustomsTariffQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DamageRemarksType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DangerousGoodsApprovedIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DeclaredCustomsValueAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DeclaredForCarriageValueAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DeclaredStatisticsValueAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DeliveredQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DeliveryInstructionsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DemurrageInstructionsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DescriptionType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DespatchAdviceTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DirectionCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DispositionCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DocumentDescriptionType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DocumentHashType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DocumentStatusCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DocumentTypeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="EarliestPickupDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="EarliestPickupTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ElectronicMailType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="EmbeddedDocumentBinaryObjectType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:BinaryObjectType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="EmergencyProceduresCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="EncodingCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="EndDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="EndpointIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="EnvironmentalEmissionTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="EstimatedDeliveryDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="EstimatedDeliveryTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ExchangeMarketIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ExemptionReasonCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ExemptionReasonType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ExpiryDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ExpiryTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ExtensionType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="FamilyNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="FileNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="FirstNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="FormatCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ForwarderServiceInstructionsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="FreeOnBoardValueAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="FreightForwarderAssignedIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="FreightRateClassCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="FullnessIndicationCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="GenderCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="GeneralCargoIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="GrossTonnageMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="GrossVolumeMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="GrossWeightMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="HandlingCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="HandlingInstructionsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="HashAlgorithmMethodType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="HaulageInstructionsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="HazardClassIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="HazardousCategoryCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="HazardousRegulationCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="HazardousRiskIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="HumanFoodApprovedIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="HumanFoodIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="HumidityPercentType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:PercentType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="IDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="IdentificationCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="IdentificationIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="IndicationIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="InformationType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="InhalationToxicityZoneCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="InstructionsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="InsurancePremiumAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="InsuranceValueAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="InvoicedQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="IssueDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="IssueTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ItemClassificationCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="JobTitleType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="JourneyIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LatestPickupDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LatestPickupTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LegalStatusIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LicensePlateIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LineCountNumericType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NumericType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LineExtensionAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LineIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LineStatusCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LineType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LivestockIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LoadingLengthMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LoadingSequenceIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LocationIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LocationType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LogoReferenceIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LotNumberIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="LowerOrangeHazardPlacardIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ManufactureDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ManufactureTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="MarkingIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="MathematicOperatorCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="MaximumMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="MaximumQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="MeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="MedicalFirstAidGuideCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="MiddleNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="MimeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="MinimumMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="MinimumQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="MultiplierFactorNumericType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NumericType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NameSuffixType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NationalityIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NatureCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NetNetWeightMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NetTonnageMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NetVolumeMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NetWeightMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NominationDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NominationTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NoteType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="OccurrenceDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="OccurrenceTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="OnCarriageIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="OrderTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="OrderableUnitFactorRateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:RateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="OrganizationDepartmentType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="OtherNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="OutstandingQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="OutstandingReasonType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="OversupplyQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="OwnerTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PackQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PackSizeNumericType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NumericType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PackageLevelCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PackagingTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PackingCriteriaCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PackingMaterialType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PassengerQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PaymentMeansIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PaymentNoteType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PenaltySurchargePercentType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:PercentType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PerUnitAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PercentType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:PercentType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PerformingCarrierAssignedIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PlacardEndorsementType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PlacardNotationType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PostalZoneType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PowerIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PreCarriageIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PreferenceCriterionCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PrepaidPaymentReferenceIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PriceAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PriceChangeReasonType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PriceTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PriceTypeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PriorityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ProductTraceIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ProfileExecutionIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ProfileIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ProviderTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="QuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RadioCallSignIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RailCarIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ReceivedQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ReferenceDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ReferenceTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ReferenceType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ReferencedConsignmentIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RefrigeratedIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RefrigerationOnIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RegistrationNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RegistrationNationalityIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RegistrationNationalityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RejectReasonType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RejectedQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ReliabilityPercentType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:PercentType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RemarksType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RequiredCustomsIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RequiredDeliveryDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RequiredDeliveryTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ReturnabilityIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ReturnableMaterialIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ReturnableQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SalesOrderIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SalesOrderLineIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SealIssuerTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SealStatusCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SealingPartyTypeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SequenceIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SequenceNumberIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SequenceNumericType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NumericType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SerialIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ServiceTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ServiceTypeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SettlementDiscountPercentType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:PercentType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ShippingMarksType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ShippingPriorityLevelCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ShipsRequirementsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ShortQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SignatureMethodType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SizeTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SourceCurrencyBaseRateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:RateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SourceCurrencyCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SpecialInstructionsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SpecialSecurityIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SpecialServiceInstructionsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SpecialTermsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SpecialTransportRequirementsType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SplitConsignmentIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="StartDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="StatusCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="StatusReasonCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="StatusReasonType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="StreetNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SuccessiveSequenceIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SummaryDescriptionType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="SupplierAssignedAccountIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TareWeightMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TargetCurrencyBaseRateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:RateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TargetCurrencyCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TariffClassCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TariffCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TariffDescriptionType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TaxAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TaxExemptionReasonCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TaxExemptionReasonType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TaxLevelCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TaxTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TaxableAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TechnicalNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TelefaxType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TelephoneType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TextType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ThirdPartyPayerIndicatorType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IndicatorType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TitleType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TotalGoodsItemQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TotalInvoiceAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TotalPackageQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TotalPackagesQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TotalTransportHandlingUnitQuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TraceIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TrackingDeviceCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TrackingIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TradeServiceCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TrainIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TransitDirectionCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TransportAuthorizationCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TransportEmergencyCardCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TransportEquipmentTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TransportEventTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TransportHandlingUnitTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TransportMeansTypeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TransportModeCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TransportServiceCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TransportationServiceDescriptionType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TransportationServiceDetailsURIType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="UBLVersionIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="UNDGCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="URIType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="UUIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="UpperOrangeHazardPlacardIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ValidationDateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:DateType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ValidationTimeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TimeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ValidatorIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ValueAmountType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:AmountType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ValueMeasureType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:MeasureType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="ValueType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="VersionIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="VesselIDType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="VesselNameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:NameType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="WebsiteURIType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="WeekDayCodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi8:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+  </xsd:schema>
+  <xsd:schema targetNamespace="http://mfin.gov.rs/srbdt/srbdtext" xmlns="http://mfin.gov.rs/srbdt/srbdtext" xmlns:xi1="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:xi2="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:xi3="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:xi4="http://mfin.gov.rs/srbdt/srbdtext" xmlns:xi8="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2" xmlns:xi9="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2" xmlns:xi10="urn:eFaktura:MinFinrs:envelop:schema" xmlns:xi11="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2">
+   <xsd:import namespace="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"/>
+   <xsd:import namespace="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"/>
+   <xsd:element name="ExtDocument" type="ExtDocumentType"/>
+   <xsd:element name="GoodsReturn" type="GoodsReturnType"/>
+   <xsd:element name="Hazardous" type="HazardousType"/>
+   <xsd:element name="HazardousGoods" type="HazardousGoodsType"/>
+   <xsd:element name="OfflineDespatchAdvice" type="OfflineDespatchAdviceType"/>
+   <xsd:element name="OfflineZinNumber" type="OfflineZinNumberType"/>
+   <xsd:element name="ShipmentMethod" type="ShipmentMethodType"/>
+   <xsd:element name="SrbDtExt" type="SrbDtExtType"/>
+   <xsd:complexType name="ExtDocumentType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="xi2:OriginatorDocumentReference"/>
+     <xsd:element minOccurs="0" ref="xi2:ContractDocumentReference"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="GoodsReturnType">
+    <xsd:sequence>
+     <xsd:element name="Return" form="qualified" type="xsd:string"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="HazardousGoodsType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="Hazardous"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="HazardousType">
+    <xsd:sequence>
+     <xsd:element name="IsHazardous" form="qualified" type="xsd:string"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="OfflineDespatchAdviceType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="OfflineZinNumberType">
+    <xsd:sequence>
+     <xsd:element ref="xi3:ID"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="ShipmentMethodType">
+    <xsd:sequence>
+     <xsd:element name="ShipmentMethodType" form="qualified" type="xsd:string"/>
+    </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="SrbDtExtType">
+    <xsd:sequence>
+     <xsd:element minOccurs="0" ref="OfflineDespatchAdvice"/>
+     <xsd:element minOccurs="0" ref="ShipmentMethod"/>
+     <xsd:element minOccurs="0" ref="OfflineZinNumber"/>
+     <xsd:element minOccurs="0" ref="GoodsReturn"/>
+     <xsd:element minOccurs="0" ref="ExtDocument"/>
+     <xsd:element minOccurs="0" ref="HazardousGoods"/>
+    </xsd:sequence>
+   </xsd:complexType>
+  </xsd:schema>
+  <xsd:schema targetNamespace="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2" xmlns:xi1="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:xi2="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:xi3="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:xi4="http://mfin.gov.rs/srbdt/srbdtext" xmlns:xi8="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2" xmlns:xi9="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2" xmlns:xi10="urn:eFaktura:MinFinrs:envelop:schema" xmlns:xi11="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2">
+   <xsd:import namespace="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2"/>
+   <xsd:complexType name="AmountType">
+    <xsd:simpleContent>
+     <xsd:restriction base="xi9:AmountType">
+      <xsd:attribute name="currencyID" use="required" type="xsd:normalizedString"/>
+      <xsd:attribute name="currencyCodeListVersionID" type="xsd:normalizedString"/>
+     </xsd:restriction>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:complexType name="BinaryObjectType">
+    <xsd:simpleContent>
+     <xsd:restriction base="xi9:BinaryObjectType">
+      <xsd:attribute name="format" type="xsd:string"/>
+      <xsd:attribute name="mimeCode" use="required" type="xsd:normalizedString"/>
+      <xsd:attribute name="encodingCode" type="xsd:normalizedString"/>
+      <xsd:attribute name="characterSetCode" type="xsd:normalizedString"/>
+      <xsd:attribute name="uri" type="xsd:anyURI"/>
+      <xsd:attribute name="filename" type="xsd:string"/>
+     </xsd:restriction>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:complexType name="CodeType">
+    <xsd:complexContent>
+     <xsd:extension base="xi9:CodeType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="DateType">
+    <xsd:simpleContent>
+     <xsd:extension base="DateType.Content"/>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:simpleType name="DateType.Content">
+    <xsd:restriction base="xsd:date">
+     <xsd:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}"/>
+    </xsd:restriction>
+   </xsd:simpleType>
+   <xsd:complexType name="IdentifierType">
+    <xsd:complexContent>
+     <xsd:extension base="xi9:IdentifierType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="IndicatorType">
+    <xsd:simpleContent>
+     <xsd:extension base="xsd:boolean"/>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:complexType name="MeasureType">
+    <xsd:simpleContent>
+     <xsd:restriction base="xi9:MeasureType">
+      <xsd:attribute name="unitCode" use="required" type="xsd:normalizedString"/>
+      <xsd:attribute name="unitCodeListVersionID" type="xsd:normalizedString"/>
+     </xsd:restriction>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:complexType name="NameType">
+    <xsd:complexContent>
+     <xsd:extension base="xi9:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="NumericType">
+    <xsd:complexContent>
+     <xsd:extension base="xi9:NumericType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="PercentType">
+    <xsd:complexContent>
+     <xsd:extension base="xi9:NumericType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="QuantityType">
+    <xsd:complexContent>
+     <xsd:extension base="xi9:QuantityType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="RateType">
+    <xsd:complexContent>
+     <xsd:extension base="xi9:NumericType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TextType">
+    <xsd:complexContent>
+     <xsd:extension base="xi9:TextType"/>
+    </xsd:complexContent>
+   </xsd:complexType>
+   <xsd:complexType name="TimeType">
+    <xsd:simpleContent>
+     <xsd:extension base="TimeType.Content"/>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:simpleType name="TimeType.Content">
+    <xsd:restriction base="xsd:time">
+     <xsd:pattern value="[0-9]{2}:[0-9]{2}:[0-9]{2}"/>
+    </xsd:restriction>
+   </xsd:simpleType>
+  </xsd:schema>
+  <xsd:schema targetNamespace="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2" xmlns="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2" xmlns:xi1="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:xi2="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:xi3="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:xi4="http://mfin.gov.rs/srbdt/srbdtext" xmlns:xi8="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2" xmlns:xi9="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2" xmlns:xi10="urn:eFaktura:MinFinrs:envelop:schema" xmlns:xi11="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2">
+   <xsd:complexType name="AmountType">
+    <xsd:simpleContent>
+     <xsd:extension base="xsd:decimal">
+      <xsd:attribute name="currencyID" type="xsd:normalizedString"/>
+      <xsd:attribute name="currencyCodeListVersionID" type="xsd:normalizedString"/>
+     </xsd:extension>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:complexType name="BinaryObjectType">
+    <xsd:simpleContent>
+     <xsd:extension base="xsd:base64Binary">
+      <xsd:attribute name="format" type="xsd:string"/>
+      <xsd:attribute name="mimeCode" type="xsd:normalizedString"/>
+      <xsd:attribute name="encodingCode" type="xsd:normalizedString"/>
+      <xsd:attribute name="characterSetCode" type="xsd:normalizedString"/>
+      <xsd:attribute name="uri" type="xsd:anyURI"/>
+      <xsd:attribute name="filename" type="xsd:string"/>
+     </xsd:extension>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:complexType name="CodeType">
+    <xsd:simpleContent>
+     <xsd:extension base="xsd:normalizedString">
+      <xsd:attribute name="listID" type="xsd:normalizedString"/>
+      <xsd:attribute name="listAgencyID" type="xsd:normalizedString"/>
+      <xsd:attribute name="listAgencyName" type="xsd:string"/>
+      <xsd:attribute name="listName" type="xsd:string"/>
+      <xsd:attribute name="listVersionID" type="xsd:normalizedString"/>
+      <xsd:attribute name="name" type="xsd:string"/>
+      <xsd:attribute name="languageID" type="xsd:language"/>
+      <xsd:attribute name="listURI" type="xsd:anyURI"/>
+      <xsd:attribute name="listSchemeURI" type="xsd:anyURI"/>
+     </xsd:extension>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:complexType name="IdentifierType">
+    <xsd:simpleContent>
+     <xsd:extension base="xsd:normalizedString">
+      <xsd:attribute name="schemeID" type="xsd:normalizedString"/>
+      <xsd:attribute name="schemeName" type="xsd:string"/>
+      <xsd:attribute name="schemeAgencyID" type="xsd:normalizedString"/>
+      <xsd:attribute name="schemeAgencyName" type="xsd:string"/>
+      <xsd:attribute name="schemeVersionID" type="xsd:normalizedString"/>
+      <xsd:attribute name="schemeDataURI" type="xsd:anyURI"/>
+      <xsd:attribute name="schemeURI" type="xsd:anyURI"/>
+     </xsd:extension>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:complexType name="MeasureType">
+    <xsd:simpleContent>
+     <xsd:extension base="xsd:decimal">
+      <xsd:attribute name="unitCode" type="xsd:normalizedString"/>
+      <xsd:attribute name="unitCodeListVersionID" type="xsd:normalizedString"/>
+     </xsd:extension>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:complexType name="NumericType">
+    <xsd:simpleContent>
+     <xsd:extension base="xsd:decimal">
+      <xsd:attribute name="format" type="xsd:string"/>
+     </xsd:extension>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:complexType name="QuantityType">
+    <xsd:simpleContent>
+     <xsd:extension base="xsd:decimal">
+      <xsd:attribute name="unitCode" type="xsd:normalizedString"/>
+      <xsd:attribute name="unitCodeListID" type="xsd:normalizedString"/>
+      <xsd:attribute name="unitCodeListAgencyID" type="xsd:normalizedString"/>
+      <xsd:attribute name="unitCodeListAgencyName" type="xsd:string"/>
+     </xsd:extension>
+    </xsd:simpleContent>
+   </xsd:complexType>
+   <xsd:complexType name="TextType">
+    <xsd:simpleContent>
+     <xsd:extension base="xsd:string">
+      <xsd:attribute name="languageID" type="xsd:language"/>
+      <xsd:attribute name="languageLocaleID" type="xsd:normalizedString"/>
+     </xsd:extension>
+    </xsd:simpleContent>
+   </xsd:complexType>
+  </xsd:schema>
+ <xsd:schema targetNamespace="urn:eFaktura:MinFinrs:envelop:schema" xmlns="urn:eFaktura:MinFinrs:envelop:schema" xmlns:xi1="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:xi2="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:xi3="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:xi4="http://mfin.gov.rs/srbdt/srbdtext" xmlns:xi8="urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2" xmlns:xi9="urn:un:unece:uncefact:data:specification:CoreComponentTypeSchemaModule:2" xmlns:xi10="urn:eFaktura:MinFinrs:envelop:schema" xmlns:xi11="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2">
+ <xsd:import namespace="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2"/>
+ <xsd:element name="DocumentEnvelope" type="DocumentEnvelopeType"/>
+<xsd:complexType name="DocumentHeaderType">
+<xsd:sequence>
+<xsd:element name="DocumentId" form="qualified" type="xsd:string"/>
+<xsd:element name="CreationDateUtc" form="qualified" type="xsd:string"/>
+<xsd:element name="BusinessOrderIndex" form="qualified" type="xsd:string"/>
+<xsd:element name="Document.IsAutogenerated" form="qualified">
+<xsd:simpleType>
+<xsd:restriction base="xsd:string">
+<xsd:enumeration value="true"/>
+<xsd:enumeration value="false"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+</xsd:sequence>
+</xsd:complexType>
+<xsd:complexType name="DocumentBodyType">
+<xsd:sequence>
+<xsd:element ref="xi11:DespatchAdvice"/>
+</xsd:sequence>
+</xsd:complexType>	
+<xsd:complexType name="DocumentEnvelopeType">
+<xsd:sequence>
+<xsd:element name="DocumentHeader" form="qualified" type="DocumentHeaderType"/>
+<xsd:element name="DocumentBody" form="qualified" type="DocumentBodyType"/>
+</xsd:sequence>
+</xsd:complexType>
+ </xsd:schema>
+ </wsdl:types>
+ <wsdl:message name="DocumentEnvelope">
+  <wsdl:part name="DocumentEnvelope" element="n7:DocumentEnvelope"/>
+ </wsdl:message>
+ <wsdl:portType name="DespatchAdvice">
+  <wsp:Policy>
+   <wsp:PolicyReference URI="#IF_IF_DespatchAdvice"/>
+  </wsp:Policy>
+  <wsdl:operation name="DespatchAdvice">
+   <wsp:Policy>
+    <wsp:PolicyReference URI="#OP_IF_OP_DespatchAdvice"/>
+   </wsp:Policy>
+   <wsdl:input message="tns:DocumentEnvelope"/>
+   <wsdl:output message="tns:DocumentEnvelope"/>
+  </wsdl:operation>
+ </wsdl:portType>
+</wsdl:definitions>
